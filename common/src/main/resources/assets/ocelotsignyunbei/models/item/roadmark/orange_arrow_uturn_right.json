@@ -1,0 +1,6 @@
+{
+  "parent": "item/generated",
+  "textures": {
+    "layer0": "ocelotsignyunbei:block/roadmark/orange_arrow_uturn_right"
+  }
+}

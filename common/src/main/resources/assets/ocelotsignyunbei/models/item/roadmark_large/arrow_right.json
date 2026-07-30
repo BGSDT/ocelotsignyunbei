@@ -1,0 +1,7 @@
+{
+  "parent": "item/generated",
+  "textures": {
+    "layer0": "ocelotsignyunbei:block/roadmark_large/arrow_right",
+    "layer1": "ocelotsignyunbei:item/item_group/large"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "ocelotsignyunbei:block/wallroadsign/extra/warning_green_fill",
+      "y": 180
+    },
+    "facing=south": {
+      "model": "ocelotsignyunbei:block/wallroadsign/extra/warning_green_fill",
+      "y": 0
+    },
+    "facing=east": {
+      "model": "ocelotsignyunbei:block/wallroadsign/extra/warning_green_fill",
+      "y": 270
+    },
+    "facing=west": {
+      "model": "ocelotsignyunbei:block/wallroadsign/extra/warning_green_fill",
+      "y": 90
+    }
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "variants": {
+    "facing=north": { "model": "ocelotsignyunbei:block/custom_model_block" },
+    "facing=east": { "model": "ocelotsignyunbei:block/custom_model_block", "y": 90 },
+    "facing=south": { "model": "ocelotsignyunbei:block/custom_model_block", "y": 180 },
+    "facing=west": { "model": "ocelotsignyunbei:block/custom_model_block", "y": 270 }
+  }
+}

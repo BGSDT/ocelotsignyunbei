@@ -1,0 +1,20 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "ocelotsignyunbei:block/wallroadsign/yellow/mini_06",
+      "y": 180
+    },
+    "facing=south": {
+      "model": "ocelotsignyunbei:block/wallroadsign/yellow/mini_06",
+      "y": 0
+    },
+    "facing=east": {
+      "model": "ocelotsignyunbei:block/wallroadsign/yellow/mini_06",
+      "y": 270
+    },
+    "facing=west": {
+      "model": "ocelotsignyunbei:block/wallroadsign/yellow/mini_06",
+      "y": 90
+    }
+  }
+}

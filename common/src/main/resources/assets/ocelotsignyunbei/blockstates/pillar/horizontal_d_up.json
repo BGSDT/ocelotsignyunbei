@@ -1,0 +1,20 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "ocelotsignyunbei:block/pillar/horizontal_d_up",
+      "y": 180
+    },
+    "facing=south": {
+      "model": "ocelotsignyunbei:block/pillar/horizontal_d_up",
+      "y": 0
+    },
+    "facing=east": {
+      "model": "ocelotsignyunbei:block/pillar/horizontal_d_up",
+      "y": 270
+    },
+    "facing=west": {
+      "model": "ocelotsignyunbei:block/pillar/horizontal_d_up",
+      "y": 90
+    }
+  }
+}
