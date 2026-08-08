@@ -504,8 +504,6 @@
   "ocelotsignyunbei.gui.categories.road_signs_cn": "Road Signs (Mainland China)",
   "ocelotsignyunbei.gui.categories.public_signs": "Public Place Signs",
   "ocelotsignyunbei.gui.categories.custom_resource_pack": "Player Custom Resource Pack",
-  "ocelotsignyunbei.gui.sections.rect": "Rectangle",
-  "ocelotsignyunbei.gui.sections.rect.desc": "Enter -rect length width to draw a rectangle",
   "ocelotsignyunbei.gui.sections.basic": "Basic Shapes",
   "ocelotsignyunbei.gui.sections.arrows": "Arrow Signs",
   "ocelotsignyunbei.gui.sections.direction_signs": "Junction Advance Guide Signs",

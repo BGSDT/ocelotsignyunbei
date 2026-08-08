@@ -1,13 +1,18 @@
 package com.beigu.ocelotsignyunbei.screen;
 
+import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.font.TextRenderer;
 import net.minecraft.client.gui.DrawContext;
+import net.minecraft.client.texture.NativeImage;
+import net.minecraft.resource.Resource;
 import net.minecraft.text.OrderedText;
 import net.minecraft.text.Text;
 import net.minecraft.util.Identifier;
 import net.minecraft.util.Util;
 
+import java.io.InputStream;
 import java.util.List;
+import java.util.Optional;
 
 /**
  * 文档列表（主页）渲染逻辑
@@ -15,6 +20,11 @@ import java.util.List;
  * @see PatternAndFontOverlay
  */
 public final class HomepageRenderer {
+
+    /** 主页头图资源 ID。 */
+    private static final Identifier HEADER_IMAGE = new Identifier("ocelotsignyunbei", "textures/image/bg1.png");
+    /** 头图真实宽高比（高/宽），首次读取后缓存；读取失败时回退为 0.3。 */
+    private static float cachedHeaderAspectRatio = -1f;
 
     private HomepageRenderer() {
     }
@@ -39,12 +49,11 @@ public final class HomepageRenderer {
         // 绘制头图
         int headerImageX = UIConstants.SIDEBAR_WIDTH;
         int headerImageWidth = mainWidth;
-        int headerImageHeight = (int) (headerImageWidth * 0.3);
+        int headerImageHeight = (int) (headerImageWidth * getHeaderAspectRatio());
         int headerImageY = currentY;
 
         if (headerImageY + headerImageHeight >= scrollWindowStartY && headerImageY <= scrollWindowEndY) {
-            Identifier headerImage = new Identifier("ocelotsignyunbei", "textures/image/bg1.png");
-            context.drawTexture(headerImage, headerImageX, headerImageY, 0, 0, headerImageWidth, headerImageHeight, headerImageWidth, headerImageHeight);
+            context.drawTexture(HEADER_IMAGE, headerImageX, headerImageY, 0, 0, headerImageWidth, headerImageHeight, headerImageWidth, headerImageHeight);
         }
         currentY += headerImageHeight + 10;
 
@@ -93,7 +102,7 @@ public final class HomepageRenderer {
         int height = 0;
 
         // 头图
-        int headerImageHeight = (int) (mainWidth * 0.3);
+        int headerImageHeight = (int) (mainWidth * getHeaderAspectRatio());
         height += headerImageHeight + 10;
 
         // 主标题
@@ -478,5 +487,31 @@ public final class HomepageRenderer {
             return true;
         }
         return false;
+    }
+
+    /**
+     * 获取头图真实宽高比（高/宽），按图片本身比例显示，避免固定比例导致的拉伸变形。
+     * <p>首次调用时读取资源并缓存；读取失败时回退到 0.3。
+     *
+     * @return 头图高度 / 宽度
+     */
+    private static float getHeaderAspectRatio() {
+        if (cachedHeaderAspectRatio > 0) {
+            return cachedHeaderAspectRatio;
+        }
+        try {
+            Optional<Resource> resource = MinecraftClient.getInstance().getResourceManager().getResource(HEADER_IMAGE);
+            if (resource.isPresent()) {
+                try (InputStream in = resource.get().getInputStream()) {
+                    try (NativeImage image = NativeImage.read(in)) {
+                        cachedHeaderAspectRatio = (float) image.getHeight() / (float) image.getWidth();
+                        return cachedHeaderAspectRatio;
+                    }
+                }
+            }
+        } catch (Exception ignored) {
+        }
+        cachedHeaderAspectRatio = 0.3f;
+        return cachedHeaderAspectRatio;
     }
 }

@@ -204,21 +204,6 @@ public final class PatternAndFontOverlay {
         }
     }
 
-    /**
-     * Mishang 图案条目。
-     */
-    public static class YunbeiUCPatternItem {
-        public final String name;
-        public final String insertCode;
-        public final Identifier textureId;
-
-        public YunbeiUCPatternItem(String name, String insertCode, Identifier textureId) {
-            this.name = name;
-            this.insertCode = insertCode;
-            this.textureId = textureId;
-        }
-    }
-
     // ==================== 公开状态字段 ====================
 
     /** 分类注册列表。 */
@@ -287,57 +272,8 @@ public final class PatternAndFontOverlay {
     /** 是否正在拖动色相条。 */
     public static boolean isDraggingHue = false;
 
-    /** Mishang 图案列表。 */
-    public static final List<YunbeiUCPatternItem> MISHANG_PATTERNS = new ArrayList<>();
-
     /** 注册中心数据是否已加载。 */
     public static boolean isDataLoaded = false;
-
-    /** 初始化 Mishang 内置图案（幂等）。 */
-    public static void initMishangPatterns() {
-        if (!MISHANG_PATTERNS.isEmpty()) return;
-        addMishangPattern("向左箭头", "arrow-left");
-        addMishangPattern("向右箭头", "arrow-right");
-        addMishangPattern("向上箭头", "arrow-up");
-        addMishangPattern("向下箭头", "arrow-down");
-        addMishangPattern("向左箭头(细)", "arrow-left-thin");
-        addMishangPattern("向右箭头(细)", "arrow-right-thin");
-        addMishangPattern("向上箭头(细)", "arrow-up-thin");
-        addMishangPattern("向下箭头(细)", "arrow-down-thin");
-        addMishangPattern("向左上方箭头", "arrow-left-up");
-        addMishangPattern("向右上方箭头", "arrow-right-up");
-        addMishangPattern("向左下方箭头", "arrow-left-down");
-        addMishangPattern("向右下方箭头", "arrow-right-down");
-        addMishangPattern("左转向上箭头", "arrow-left-turn-up");
-        addMishangPattern("右转向上箭头", "arrow-right-turn-up");
-        addMishangPattern("左转向下箭头", "arrow-left-turn-down");
-        addMishangPattern("右转向下箭头", "arrow-right-turn-down");
-        addMishangPattern("左右双向箭头", "arrow-left-right");
-        addMishangPattern("上下双向箭头", "arrow-up-down");
-        addMishangPattern("小圆圈", "circle-small");
-        addMishangPattern("中圆圈", "circle-medium");
-        addMishangPattern("禁止符号", "ban");
-        addMishangPattern("左转掉头(向下)", "u-turn-left-down");
-        addMishangPattern("右转掉头(向下)", "u-turn-right-down");
-        addMishangPattern("左转掉头(向上)", "u-turn-left-up");
-        addMishangPattern("右转掉头(向上)", "u-turn-right-up");
-        addMishangPattern("小十字", "cross-small");
-        addMishangPattern("中十字", "cross-medium");
-        addMishangPattern("大十字", "cross-large");
-        addMishangPattern("小正方形", "square-small");
-        addMishangPattern("中正方形", "square-medium");
-        addMishangPattern("大正方形", "square-large");
-        addMishangPattern("小斜方形", "square-slant-small");
-        addMishangPattern("中斜方形", "square-slant-medium");
-        addMishangPattern("大斜方形", "square-slant-large");
-    }
-
-    // 添加 Mishang 图案到列表
-    private static void addMishangPattern(String name, String patternName) {
-        String insertCode = "-pattern " + patternName;
-        Identifier textureId = new Identifier("ocelotsignyunbei", "textures/mishanguc_patterns/" + patternName + ".png");
-        MISHANG_PATTERNS.add(new YunbeiUCPatternItem(name, insertCode, textureId));
-    }
 
     // ==================== 互斥逻辑转发 ====================
 
@@ -347,7 +283,6 @@ public final class PatternAndFontOverlay {
      */
     public static void resetForReload() {
         REGISTRY.clear();
-        MISHANG_PATTERNS.clear();
         isDataLoaded = false;
         selectedH2 = null;
         selectedH3 = null;
@@ -578,8 +513,8 @@ public final class PatternAndFontOverlay {
         } else if (isAcknowledgmentSelected) {
             AcknowledgmentRenderer.render(context, textRenderer, mouseX, mouseY, mainWidth, contentStartY, scrollWindowStartY, scrollWindowEndY);
         } else if (selectedH3 != null) {
-            String mishangKey = Text.translatable("ocelotsignyunbei.gui.categories.yunbeiuc_builtin").getString();
-            if (selectedH3.title.getString().equals(mishangKey)) {
+            String yunbeiucKey = Text.translatable("ocelotsignyunbei.gui.categories.yunbeiuc_builtin").getString();
+            if (selectedH3.title.getString().equals(yunbeiucKey)) {
                 YunbeiUCIntegration.render(context, textRenderer, width, height, mouseX, mouseY, UIConstants.SIDEBAR_WIDTH);
                 context.disableScissor();
                 return;
@@ -950,7 +885,7 @@ public final class PatternAndFontOverlay {
     }
 
     /**
-     * Mishang 图案点击处理。
+     * YunbeiUC 图案点击处理。
      *
      * @param mouseX 鼠标 X 坐标
      * @param mouseY 鼠标 Y 坐标
@@ -960,7 +895,7 @@ public final class PatternAndFontOverlay {
      * @param sidebarWidth 侧边栏宽度
      * @return 是否处理了点击
      */
-    public static boolean handleMishangClick(int mouseX, int mouseY, int width, int height, int scrollY, int sidebarWidth) {
+    public static boolean handleYunbeiucClick(int mouseX, int mouseY, int width, int height, int scrollY, int sidebarWidth) {
         return YunbeiUCIntegration.handleClick(mouseX, mouseY, width, height, sidebarWidth);
     }
 

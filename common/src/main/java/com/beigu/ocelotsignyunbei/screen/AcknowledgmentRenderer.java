@@ -139,7 +139,7 @@ public final class AcknowledgmentRenderer {
         // Column 1: Ocelot Sign Mod Developers
         b.entries.add(new Entry(Text.translatable("ocelotsignyunbei.gui.ack.section.ack_contributors_label")));
 
-        // Column 2: MishangUC Development Team
+        // Column 2: YunbeiUC Development Team
         b.entries.add(new Entry(Text.translatable("ocelotsignyunbei.gui.ack.section.ack_yunbeiuc_dev_label")));
 
         b.twoColumn = true;

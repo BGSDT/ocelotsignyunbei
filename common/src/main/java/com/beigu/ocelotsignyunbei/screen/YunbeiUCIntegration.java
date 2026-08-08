@@ -12,7 +12,7 @@ import org.slf4j.LoggerFactory;
 import java.util.List;
 
 /**
- * MishangUC 告示牌编辑器功能的集成层
+ * YunbeiUC 告示牌编辑器功能的集成层
  *
  * @see PatternAndFontOverlay
  */
@@ -47,7 +47,7 @@ public final class YunbeiUCIntegration {
     }
 
     /**
-     * 渲染浮层的 MishangUC 集成部分。
+     * 渲染浮层的 YunbeiUC 集成部分。
      *
      * @param context 绘制上下文
      * @param textRenderer 文本渲染器
@@ -79,7 +79,7 @@ public final class YunbeiUCIntegration {
     }
 
     /**
-     * 处理 MishangUC 集成元素的点击事件。
+     * 处理 YunbeiUC 集成元素的点击事件。
      *
      * @param mouseX 鼠标 X 坐标
      * @param mouseY 鼠标 Y 坐标

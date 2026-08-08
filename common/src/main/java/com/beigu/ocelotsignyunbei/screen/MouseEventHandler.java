@@ -233,9 +233,9 @@ public final class MouseEventHandler {
         } else if (PatternAndFontOverlay.isColorPickerSelected) {
             return PatternAndFontOverlay.handleColorPickerClick(mouseX, mouseY, mainWidth, contentStartY, scrollWindowStartY, scrollWindowEndY);
         } else if (PatternAndFontOverlay.selectedH3 != null) {
-            String mishangKey = Text.translatable("ocelotsignyunbei.gui.categories.yunbeiuc_builtin").getString();
-            if (PatternAndFontOverlay.selectedH3.title.getString().equals(mishangKey)) {
-                if (PatternAndFontOverlay.handleMishangClick((int) mouseX, (int) mouseY, width, height, (int) scrollY, UIConstants.SIDEBAR_WIDTH)) {
+            String yunbeiucKey = Text.translatable("ocelotsignyunbei.gui.categories.yunbeiuc_builtin").getString();
+            if (PatternAndFontOverlay.selectedH3.title.getString().equals(yunbeiucKey)) {
+                if (PatternAndFontOverlay.handleYunbeiucClick((int) mouseX, (int) mouseY, width, height, (int) scrollY, UIConstants.SIDEBAR_WIDTH)) {
                     return true;
                 }
             }

@@ -504,8 +504,6 @@
   "ocelotsignyunbei.gui.categories.road_signs_cn": "道路标识（中国大陆）",
   "ocelotsignyunbei.gui.categories.public_signs": "公共场所标识",
   "ocelotsignyunbei.gui.categories.custom_resource_pack": "玩家自定义资源包",
-  "ocelotsignyunbei.gui.sections.rect": "矩形",
-  "ocelotsignyunbei.gui.sections.rect.desc": "输入 -rect 长 宽 可以绘制一个矩形",
   "ocelotsignyunbei.gui.sections.basic": "基础图形",
   "ocelotsignyunbei.gui.sections.arrows": "箭头标志",
   "ocelotsignyunbei.gui.sections.direction_signs": "路口预告标志",

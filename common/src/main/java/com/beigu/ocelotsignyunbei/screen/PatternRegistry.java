@@ -33,16 +33,9 @@ public final class PatternRegistry {
     public static void registerBuiltInPatterns() {
         if (PatternAndFontOverlay.isDataLoaded) return;
 
-        PatternAndFontOverlay.initMishangPatterns();
         PatternAndFontOverlay.H2Category patternCategory = new PatternAndFontOverlay.H2Category(Text.translatable("ocelotsignyunbei.gui.tabs.patterns"));
 
         PatternAndFontOverlay.H3Category yunbeiucCategory = new PatternAndFontOverlay.H3Category(Text.translatable("ocelotsignyunbei.gui.categories.yunbeiuc_builtin"));
-        yunbeiucCategory.addSection(new PatternAndFontOverlay.H4Section(Text.translatable("ocelotsignyunbei.gui.sections.rect"),
-                Text.translatable("ocelotsignyunbei.gui.sections.rect.desc"),
-                new Identifier("ocelotsignyunbei", "textures/mishanguc_patterns/"))
-                .setWhitelistMode()
-                .addWhitelistItem(new Identifier("ocelotsignyunbei", "textures/mishanguc_patterns/rect.png"),
-                        "-rect <长> <宽>", Text.translatable("ocelotsignyunbei.gui.pattern.rect")));
 
         PatternAndFontOverlay.H3Category modCategory = new PatternAndFontOverlay.H3Category(Text.translatable("ocelotsignyunbei.gui.categories.ocelot_builtin"));
 
@@ -566,7 +559,7 @@ public final class PatternRegistry {
 
     // 资源包刷新回调
     private static void onResourcePackReloaded(ResourceManager manager) {
-        // 重置 PatternAndFontOverlay 的所有数据（清空 REGISTRY 和 MISHANG_PATTERNS）
+        // 重置 PatternAndFontOverlay 的所有数据（清空 REGISTRY）
         PatternAndFontOverlay.resetForReload();
 
         // 重新构建注册表
