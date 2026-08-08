@@ -3,16 +3,16 @@
   "id": "ocelotsignyunbei",
   "version": "${version}",
   "name": "OcelotSignYunbei",
-  "description": "As a major expansion of the yunbeiuc ecosystem, this mod focuses on road traffic guidance. It features standard road signs from the Chinese Mainland, public information symbols, custom sign blocks, and matching support pillars. It also provides a wide variety of road markings, including lane pre-signal arrows and regulatory arrows, bringing more realistic traffic details to your city building.",
+  "description": "As a major expansion of the yunbeiuc ecosystem, this mod focuses on road traffic guidance. It features standard road signs from the Chinese Mainland, public information symbols, custom sign blocks, and matching support pillars.",
   "authors": [
     "Beigu",
     "Yomi_307",
     "Ocelot Creeper Cola"
   ],
   "contact": {
-    "homepage": "https://creeper-cola123.github.io/OcelotSignMod_Docs/",
-    "sources": "https://github.com/Creeper-Cola123/ocelotsignmod-minecraft",
-    "issues": "https://github.com/Creeper-Cola123/ocelotsignmod-minecraft/issues"
+    "homepage": "https://bgsdt.github.io/",
+    "sources": "https://github.com/BGSDT/ocelotsignyunbei",
+    "issues": "https://github.com/BGSDT/ocelotsignyunbei/issues"
   },
   "license": "LGPL-3.0",
   "icon": "assets/ocelotsignyunbei/icon.png",
@@ -32,6 +32,7 @@
     "fabricloader": "*",
     "minecraft": "1.20.1",
     "java": ">=17",
-    "fabric-api": "*"
+    "fabric-api": "*",
+    "yunbeiuc": "*"
   }
 }

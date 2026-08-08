@@ -19,7 +19,7 @@ import java.util.List;
  * @see SidebarState
  * @see ColorPickerState
  * @see ColorPaletteRenderer
- * @see MishangIntegration
+ * @see YunbeiUCIntegration
  * @see HomepageRenderer
  * @see AcknowledgmentRenderer
  */
@@ -207,12 +207,12 @@ public final class PatternAndFontOverlay {
     /**
      * Mishang 图案条目。
      */
-    public static class MishangPatternItem {
+    public static class YunbeiUCPatternItem {
         public final String name;
         public final String insertCode;
         public final Identifier textureId;
 
-        public MishangPatternItem(String name, String insertCode, Identifier textureId) {
+        public YunbeiUCPatternItem(String name, String insertCode, Identifier textureId) {
             this.name = name;
             this.insertCode = insertCode;
             this.textureId = textureId;
@@ -288,7 +288,7 @@ public final class PatternAndFontOverlay {
     public static boolean isDraggingHue = false;
 
     /** Mishang 图案列表。 */
-    public static final List<MishangPatternItem> MISHANG_PATTERNS = new ArrayList<>();
+    public static final List<YunbeiUCPatternItem> MISHANG_PATTERNS = new ArrayList<>();
 
     /** 注册中心数据是否已加载。 */
     public static boolean isDataLoaded = false;
@@ -336,7 +336,7 @@ public final class PatternAndFontOverlay {
     private static void addMishangPattern(String name, String patternName) {
         String insertCode = "-pattern " + patternName;
         Identifier textureId = new Identifier("ocelotsignyunbei", "textures/mishanguc_patterns/" + patternName + ".png");
-        MISHANG_PATTERNS.add(new MishangPatternItem(name, insertCode, textureId));
+        MISHANG_PATTERNS.add(new YunbeiUCPatternItem(name, insertCode, textureId));
     }
 
     // ==================== 互斥逻辑转发 ====================
@@ -381,7 +381,7 @@ public final class PatternAndFontOverlay {
     public static void render(DrawContext context, int mouseX, int mouseY) {
         if (!isVisible) return;
 
-        MishangIntegration.clearHovered();
+        YunbeiUCIntegration.clearHovered();
         // 每帧清空悬停 URL，防止残留
         clearLastHoveredUrl();
 
@@ -578,9 +578,9 @@ public final class PatternAndFontOverlay {
         } else if (isAcknowledgmentSelected) {
             AcknowledgmentRenderer.render(context, textRenderer, mouseX, mouseY, mainWidth, contentStartY, scrollWindowStartY, scrollWindowEndY);
         } else if (selectedH3 != null) {
-            String mishangKey = Text.translatable("ocelotsignyunbei.gui.categories.mishang_builtin").getString();
+            String mishangKey = Text.translatable("ocelotsignyunbei.gui.categories.yunbeiuc_builtin").getString();
             if (selectedH3.title.getString().equals(mishangKey)) {
-                MishangIntegration.render(context, textRenderer, width, height, mouseX, mouseY, UIConstants.SIDEBAR_WIDTH);
+                YunbeiUCIntegration.render(context, textRenderer, width, height, mouseX, mouseY, UIConstants.SIDEBAR_WIDTH);
                 context.disableScissor();
                 return;
             }
@@ -961,27 +961,7 @@ public final class PatternAndFontOverlay {
      * @return 是否处理了点击
      */
     public static boolean handleMishangClick(int mouseX, int mouseY, int width, int height, int scrollY, int sidebarWidth) {
-        return MishangIntegration.handleClick(mouseX, mouseY, width, height, sidebarWidth);
-    }
-
-    // ==================== 插入辅助 ====================
-
-    // 插入纹理到告示牌
-    private static void insertTextureToScreen(Identifier identifier) {
-        MinecraftClient client = MinecraftClient.getInstance();
-//        if (client.currentScreen instanceof ISignEditorExtension extension) {
-//            extension.ocelotsign$insertTexture(identifier);
-//            isVisible = false;
-//        }
-    }
-
-    // 插入文本到告示牌
-    private static void insertTextToScreen(String text) {
-        MinecraftClient client = MinecraftClient.getInstance();
-//        if (client.currentScreen instanceof ISignEditorExtension extension) {
-//            extension.ocelotsign$insertText(text);
-//            isVisible = false;
-//        }
+        return YunbeiUCIntegration.handleClick(mouseX, mouseY, width, height, sidebarWidth);
     }
 
     // ==================== 事件代理 ====================

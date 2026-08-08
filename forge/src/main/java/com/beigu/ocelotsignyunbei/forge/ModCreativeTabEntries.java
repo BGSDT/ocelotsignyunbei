@@ -2,6 +2,7 @@ package com.beigu.ocelotsignyunbei.forge;
 
 import com.beigu.ocelotsignyunbei.item.ModItemGroups;
 import com.beigu.ocelotsignyunbei.item.ModItems;
+import net.minecraft.item.ItemConvertible;
 import net.minecraft.item.ItemGroup;
 import net.minecraftforge.event.BuildCreativeModeTabContentsEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
@@ -24,6 +25,7 @@ public class ModCreativeTabEntries {
             for (var supplier : ModItems.ALL_PILLARS) {
                 event.accept(supplier);
             }
+            event.accept(com.beigu.yunbeiuc.item.ModItems.TEXT_COPY_WAND);
         }
     }
 }

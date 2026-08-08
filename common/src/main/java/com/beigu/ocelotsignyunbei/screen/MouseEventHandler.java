@@ -1,5 +1,6 @@
 package com.beigu.ocelotsignyunbei.screen;
 
+import com.beigu.ocelotsignyunbei.mixin_interfaces.ICustomSignScreenMixin;
 import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.font.TextRenderer;
 import net.minecraft.text.OrderedText;
@@ -232,7 +233,7 @@ public final class MouseEventHandler {
         } else if (PatternAndFontOverlay.isColorPickerSelected) {
             return PatternAndFontOverlay.handleColorPickerClick(mouseX, mouseY, mainWidth, contentStartY, scrollWindowStartY, scrollWindowEndY);
         } else if (PatternAndFontOverlay.selectedH3 != null) {
-            String mishangKey = Text.translatable("ocelotsignyunbei.gui.categories.mishang_builtin").getString();
+            String mishangKey = Text.translatable("ocelotsignyunbei.gui.categories.yunbeiuc_builtin").getString();
             if (PatternAndFontOverlay.selectedH3.title.getString().equals(mishangKey)) {
                 if (PatternAndFontOverlay.handleMishangClick((int) mouseX, (int) mouseY, width, height, (int) scrollY, UIConstants.SIDEBAR_WIDTH)) {
                     return true;
@@ -501,10 +502,11 @@ public final class MouseEventHandler {
      */
     private static void insertTextureToScreen(Identifier identifier) {
         MinecraftClient client = MinecraftClient.getInstance();
-//        if (client.currentScreen instanceof bklmc.ocelotsign.mixin_interfaces.ISignEditorExtension extension) {
-//            extension.ocelotsign$insertTexture(identifier);
-//            PatternAndFontOverlay.isVisible = false;
-//        }
+        if (client.currentScreen instanceof ICustomSignScreenMixin mixin) {
+            mixin.ocelotsign$clearCurrentLine();
+            mixin.ocelotsign$appendTextToCurrentLine("-texture " + identifier);
+            PatternAndFontOverlay.isVisible = false;
+        }
     }
 
     /**
@@ -512,9 +514,10 @@ public final class MouseEventHandler {
      */
     private static void insertTextToScreen(String text) {
         MinecraftClient client = MinecraftClient.getInstance();
-//        if (client.currentScreen instanceof bklmc.ocelotsign.mixin_interfaces.ISignEditorExtension extension) {
-//            extension.ocelotsign$insertText(text);
-//            PatternAndFontOverlay.isVisible = false;
-//        }
+        if (client.currentScreen instanceof ICustomSignScreenMixin mixin) {
+            mixin.ocelotsign$clearCurrentLine();
+            mixin.ocelotsign$appendTextToCurrentLine(text);
+            PatternAndFontOverlay.isVisible = false;
+        }
     }
 }

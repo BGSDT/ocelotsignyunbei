@@ -33,6 +33,7 @@ public class ModCreativeTabEntries {
             for (var supplier : ModItems.ALL_PILLARS) {
                 entries.add(new ItemStack(supplier.get()));
             }
+            entries.add(com.beigu.yunbeiuc.item.ModItems.TEXT_COPY_WAND.get());
         });
     }
 }

@@ -380,9 +380,9 @@ public final class LayoutHelper {
         } else if (PatternAndFontOverlay.isColorPickerSelected) {
             return PatternAndFontOverlay.getColorPickerContentHeight(mainWidth, textRenderer);
         } else if (PatternAndFontOverlay.selectedH3 != null) {
-            String mishangKey = Text.translatable("ocelotsignyunbei.gui.categories.mishang_builtin").getString();
-            if (PatternAndFontOverlay.selectedH3.title.getString().equals(mishangKey)) {
-                return getMishangContentHeight(mainWidth, textRenderer);
+            String yunbeiucKey = Text.translatable("ocelotsignyunbei.gui.categories.yunbeiuc_builtin").getString();
+            if (PatternAndFontOverlay.selectedH3.title.getString().equals(yunbeiucKey)) {
+                return getYunbeiucContentHeight(mainWidth, textRenderer);
             } else {
                 return getSectionContentHeight(mainWidth, textRenderer);
             }
@@ -392,125 +392,12 @@ public final class LayoutHelper {
 
     // 计算文档列表内容高度
     private static int getDocListContentHeight(int mainWidth, TextRenderer textRenderer) {
-        // 头图高度
-        int headerImageHeight = (int) (mainWidth * 0.3);
-
-        // 主标题 + 下划线 + 间距
-        int height = headerImageHeight + 10 + 26 + 20;
-
-        // 副标题 + 间距
-        height += 28;
-
-        // 提示文字块
-        Text hintText = Text.translatable("ocelotsignyunbei.gui.homepage.hint");
-        List<OrderedText> hintLines = textRenderer.wrapLines(hintText, mainWidth - 64);
-        int hintBgHeight = hintLines.size() * 12 + 10;
-        height += hintBgHeight + 12;
-
-        // Introduction 章节
-        height += 10 + 22;
-
-        // 简介文本高度：3段
-        int introLineHeight = 15;
-        int introParaGap = 20;
-        for (String key : new String[]{"ocelotsignyunbei.gui.homepage.intro.p1",
-                "ocelotsignyunbei.gui.homepage.intro.p2", "ocelotsignyunbei.gui.homepage.intro.p3"}) {
-            Text t = Text.translatable(key);
-            List<OrderedText> lines = textRenderer.wrapLines(t, mainWidth - 40);
-            height += lines.size() * introLineHeight;
-            height += introParaGap;
-        }
-
-        // 分割线 + 间距
-        height += 1 + 20;
-
-        // Project Links 章节
-        height += 5 + 22;
-
-        // 两列卡片高度
-        int columnWidth = (mainWidth - 60) / 2;
-        int leftCardHeight = getCardHeightFromUrls(textRenderer, columnWidth,
-                "https://github.com/SolidBlock-cn/mishanguc",
-                "https://www.mcmod.cn/class/5743.html");
-        int rightCardHeight = getCardHeightFromUrls(textRenderer, columnWidth,
-                "https://github.com/Creeper-Cola123/ocelotsignyunbei-minecraft",
-                "https://creeper-cola123.github.io/OcelotSignMod_Docs/");
-
-        height += Math.max(leftCardHeight, rightCardHeight);
-
-        // 卡片底部间距
-        height += 25;
-
-        // 免责声明部分
-        height += 10 + 22;
-        int disclaimerLineHeight = 15;
-        int disclaimerParaGap = 20;
-        for (String key : new String[]{"ocelotsignyunbei.gui.homepage.disclaimer.p1",
-                "ocelotsignyunbei.gui.homepage.disclaimer.p2", "ocelotsignyunbei.gui.homepage.disclaimer.p3"}) {
-            Text t = Text.translatable(key);
-            List<OrderedText> lines = textRenderer.wrapLines(t, mainWidth - 40);
-            height += lines.size() * disclaimerLineHeight;
-            height += disclaimerParaGap;
-        }
-        height += 45;
-
-        return height;
+        return HomepageRenderer.getContentHeight(mainWidth, textRenderer);
     }
 
-    /**
-     * 计算卡片固定高度。
-     *
-     * @param textRenderer 文本渲染器
-     * @param columnWidth 列宽
-     * @param repoUrl 仓库链接
-     * @param docUrl 文档链接
-     * @return 卡片高度（像素）
-     */
-    private static int getCardHeightFromUrls(TextRenderer textRenderer, int columnWidth,
-                                            String repoUrl, String docUrl) {
-        int padding = 12;
-        int titleHeight = 14;
-        int btnWidth = columnWidth - padding * 2;
-        String repoName = HomepageRenderer.getShortLinkText(repoUrl).getString();
-        String docName = HomepageRenderer.getShortLinkText(docUrl).getString();
-        int repoLines = Math.max(1, textRenderer.wrapLines(Text.literal(repoName), btnWidth - 16).size());
-        int docLines = Math.max(1, textRenderer.wrapLines(Text.literal(docName), btnWidth - 16).size());
-        int repoBtnHeight = repoLines * 10 + 8;
-        int docBtnHeight = docLines * 10 + 8;
-        int linkAreaHeight = repoBtnHeight + docBtnHeight + 12;
-        return padding + titleHeight + 12 + linkAreaHeight + padding;
-    }
-
-    // 计算 Mishang 内置图案内容高度
-    private static int getMishangContentHeight(int mainWidth, TextRenderer textRenderer) {
-        int height = 20;
-        String[] descKeys = {
-            "ocelotsignyunbei.mishang.json.desc", "ocelotsignyunbei.mishang.nbt.desc",
-            "ocelotsignyunbei.mishang.rect.desc", "ocelotsignyunbei.mishang.texture.desc"
-        };
-        String[] displayKeys = {
-            "ocelotsignyunbei.mishang.json.display", "ocelotsignyunbei.mishang.nbt.display",
-            "ocelotsignyunbei.mishang.rect.display", "ocelotsignyunbei.mishang.texture.display"
-        };
-        int rightMargin = 24 + 50 + 15;
-        int availableWidth = mainWidth - 30 - rightMargin;
-
-        for (int i = 0; i < displayKeys.length; i++) {
-            Text displayText = Text.translatable(displayKeys[i]);
-            Text descText = Text.translatable(descKeys[i]);
-            int displayWidth = textRenderer.getWidth(displayText);
-            int descWidth = Math.max(0, availableWidth - displayWidth - 10);
-            List<OrderedText> lines = textRenderer.wrapLines(descText, descWidth);
-            int rowHeight = Math.max(24, lines.size() * 10 + 14);
-            height += rowHeight + 8;
-        }
-        height += 15 + 48;
-
-        int cols = Math.max(1, (mainWidth - 48) / (UIConstants.ITEM_SIZE + UIConstants.ITEM_PADDING_X));
-        int totalRows = (int) Math.ceil((double) PatternAndFontOverlay.MISHANG_PATTERNS.size() / cols);
-        // 每个 item 的高度 = 图案 + Insert 按钮 + 间距
-        height += totalRows * (UIConstants.ITEM_SIZE + UIConstants.ITEM_PADDING_Y + 12);
-        return height;
+    // 计算 Yunbeiuc 内置图案内容高度
+    private static int getYunbeiucContentHeight(int mainWidth, TextRenderer textRenderer) {
+        return YunbeiUCIntegration.getContentHeight(mainWidth, textRenderer);
     }
 
     // 判断 H3 下是否存在任意处于字体模式的有效 section

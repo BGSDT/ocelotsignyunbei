@@ -19,7 +19,7 @@ public final class ColorPaletteRenderer {
     private static final int SWATCH_SIZE = 18;
 
     private static final int[] PALETTE_RGB = {
-            0x008000, 0x1F4EA0, 0xFFCC00, 0xA36927, 0xF26121
+            0x2D9B47, 0x2558A6, 0xFCBD46, 0x9F6A36, 0xF16D3E
     };
 
     private ColorPaletteRenderer() {
@@ -51,11 +51,8 @@ public final class ColorPaletteRenderer {
         int col3W = (int) (tableWidth * 0.26f);
         int col4W = tableWidth - col1W - col2W - col3W;
 
-        int swatchHWidth = textRenderer.getWidth(Text.translatable("ocelotsignyunbei.gui.color_palette.col.swatch"));
-        int copyHWidth = textRenderer.getWidth(Text.translatable("ocelotsignyunbei.gui.color_palette.col.copy"));
-
         int col1Lines = textRenderer.wrapLines(Text.translatable("ocelotsignyunbei.gui.color_palette.col.name"), col1W - 16).size();
-        int col2Lines = textRenderer.wrapLines(Text.translatable("ocelotsignyunbei.gui.color_palette.col.swatch"), col2W - swatchHWidth - SWATCH_SIZE - 6).size();
+        int col2Lines = textRenderer.wrapLines(Text.translatable("ocelotsignyunbei.gui.color_palette.col.swatch"), col2W - 16).size();
         int col3Lines = textRenderer.wrapLines(Text.translatable("ocelotsignyunbei.gui.color_palette.col.hex"), col3W - 16).size();
         int col4Lines = textRenderer.wrapLines(Text.translatable("ocelotsignyunbei.gui.color_palette.col.copy"), col4W - 16).size();
 
@@ -121,12 +118,9 @@ public final class ColorPaletteRenderer {
         int col3W = (int) (tableWidth * 0.26f);
         int col4W = tableWidth - col1W - col2W - col3W;
 
-        int swatchHWidth = textRenderer.getWidth(Text.translatable("ocelotsignyunbei.gui.color_palette.col.swatch"));
-        int copyHWidth = textRenderer.getWidth(Text.translatable("ocelotsignyunbei.gui.color_palette.col.copy"));
-
         // 包装各列表头文本
         List<OrderedText> hNameLines = textRenderer.wrapLines(Text.translatable("ocelotsignyunbei.gui.color_palette.col.name"), col1W - 16);
-        List<OrderedText> hSwatchLines = textRenderer.wrapLines(Text.translatable("ocelotsignyunbei.gui.color_palette.col.swatch"), col2W - swatchHWidth - SWATCH_SIZE - 6);
+        List<OrderedText> hSwatchLines = textRenderer.wrapLines(Text.translatable("ocelotsignyunbei.gui.color_palette.col.swatch"), col2W - 16);
         List<OrderedText> hHexLines = textRenderer.wrapLines(Text.translatable("ocelotsignyunbei.gui.color_palette.col.hex"), col3W - 16);
         List<OrderedText> hCopyLines = textRenderer.wrapLines(Text.translatable("ocelotsignyunbei.gui.color_palette.col.copy"), col4W - 16);
 
@@ -141,30 +135,24 @@ public final class ColorPaletteRenderer {
         int lineH = textRenderer.fontHeight;
         int textStartY = tableTop + (headerHeight - maxLines * lineH) / 2;
 
-        // 列 1: 名称
+        // 列 1: 名称 - 左对齐
         for (int i = 0; i < hNameLines.size(); i++) {
             context.drawText(textRenderer, hNameLines.get(i), tableLeft + 8, textStartY + i * lineH, 0xFF333333, false);
         }
 
-        // 列 2: 色块（居中显示）
-        int swatchX = tableLeft + col1W + (col2W - SWATCH_SIZE) / 2;
-        int swatchTextLines = Math.max(1, hSwatchLines.size());
-        int swatchTextStartY = textStartY + (maxLines - swatchTextLines) / 2 * lineH;
+        // 列 2: 色块 - 左对齐
         for (int i = 0; i < hSwatchLines.size(); i++) {
-            int lw = textRenderer.getWidth(hSwatchLines.get(i));
-            context.drawText(textRenderer, hSwatchLines.get(i), swatchX + (SWATCH_SIZE + 6 + swatchHWidth) / 2 - lw / 2 - (swatchHWidth + 6) / 2 + (swatchHWidth + 6) / 2,
-                    swatchTextStartY + i * lineH, 0xFF333333, false);
+            context.drawText(textRenderer, hSwatchLines.get(i), tableLeft + col1W + 8, textStartY + i * lineH, 0xFF333333, false);
         }
 
-        // 列 3: HEX
+        // 列 3: HEX - 左对齐
         for (int i = 0; i < hHexLines.size(); i++) {
             context.drawText(textRenderer, hHexLines.get(i), tableLeft + col1W + col2W + 8, textStartY + i * lineH, 0xFF333333, false);
         }
 
-        // 列 4: 复制
+        // 列 4: 复制 - 左对齐
         for (int i = 0; i < hCopyLines.size(); i++) {
-            int lw = textRenderer.getWidth(hCopyLines.get(i));
-            context.drawText(textRenderer, hCopyLines.get(i), tableLeft + col1W + col2W + col3W + (col4W - lw) / 2, textStartY + i * lineH, 0xFF333333, false);
+            context.drawText(textRenderer, hCopyLines.get(i), tableLeft + col1W + col2W + col3W + 8, textStartY + i * lineH, 0xFF333333, false);
         }
 
         return headerHeight;

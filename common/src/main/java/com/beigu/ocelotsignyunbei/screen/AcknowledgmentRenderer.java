@@ -134,13 +134,13 @@ public final class AcknowledgmentRenderer {
 
         // Column headers (rendered inside the card)
         b.col1Header = Text.translatable("ocelotsignyunbei.gui.ack.column.ocelot_dev");
-        b.col2Header = Text.translatable("ocelotsignyunbei.gui.ack.column.mishang_dev");
+        b.col2Header = Text.translatable("ocelotsignyunbei.gui.ack.column.yunbeiuc_dev");
 
         // Column 1: Ocelot Sign Mod Developers
         b.entries.add(new Entry(Text.translatable("ocelotsignyunbei.gui.ack.section.ack_contributors_label")));
 
         // Column 2: MishangUC Development Team
-        b.entries.add(new Entry(Text.translatable("ocelotsignyunbei.gui.ack.section.ack_mishang_dev_label")));
+        b.entries.add(new Entry(Text.translatable("ocelotsignyunbei.gui.ack.section.ack_yunbeiuc_dev_label")));
 
         b.twoColumn = true;
         return b;
@@ -153,112 +153,18 @@ public final class AcknowledgmentRenderer {
         List<Block> blocks = new ArrayList<>();
 
         Block b1 = new Block(
-                Text.translatable("ocelotsignyunbei.gui.ack.mod.mishang.h2"),
+                Text.translatable("ocelotsignyunbei.gui.ack.mod.yunbeiuc.h2"),
                 0xFF2A6F2A);
-        b1.entries.add(new Entry(Text.translatable("ocelotsignyunbei.gui.ack.mod.mishang.label.name")));
-        b1.entries.add(new Entry(
-                Text.translatable("ocelotsignyunbei.gui.ack.mod.mishang.label.license"),
-                "https://www.gnu.org/licenses/lgpl-3.0.html",
-                Text.translatable("ocelotsignyunbei.gui.ack.link.gpl")));
-        b1.entries.add(new Entry(
-                Text.translatable("ocelotsignyunbei.gui.ack.mod.mishang.label.repo"),
-                "https://github.com/SolidBlock-cn/mishanguc",
-                Text.translatable("ocelotsignyunbei.gui.ack.link.github_repo")));
-        b1.entries.add(new Entry(Text.translatable("ocelotsignyunbei.gui.ack.mod.mishang.label.note")));
-        // 引用块（MISHANGUC）
+        b1.entries.add(new Entry(Text.translatable("ocelotsignyunbei.gui.ack.mod.yunbeiuc.label.name")));
+        b1.entries.add(new Entry(Text.translatable("ocelotsignyunbei.gui.ack.mod.yunbeiuc.label.license")));
+        b1.entries.add(new Entry(Text.translatable("ocelotsignyunbei.gui.ack.mod.yunbeiuc.label.repo")));
+        b1.entries.add(new Entry(Text.translatable("ocelotsignyunbei.gui.ack.mod.yunbeiuc.label.note")));
+
         b1.quoteTitle = Text.translatable("ocelotsignyunbei.gui.ack.quote_excerpt_title");
-        b1.quoteLines.add(Text.translatable("ocelotsignyunbei.gui.ack.mod.mishang.quote"));
+        b1.quoteLines.add(Text.translatable("ocelotsignyunbei.gui.ack.mod.ocelot.quote"));
         blocks.add(b1);
 
-        /**
-         * 字体使用声明。
-         */
-        Block b2 = new Block(
-                Text.translatable("ocelotsignyunbei.gui.ack.fonts.h2"),
-                0xFF2A6F2A);
-        b2.introLines.add(Text.translatable("ocelotsignyunbei.gui.ack.fonts.p1"));
-        blocks.add(b2);
-
-        // MiSans
-        Block b3 = new Block(
-                Text.translatable("ocelotsignyunbei.gui.ack.font.misans.h3"),
-                0xFF2A6F2A);
-        b3.entries.add(new Entry(Text.translatable("ocelotsignyunbei.gui.ack.font.misans.label.owner")));
-        b3.entries.add(new Entry(Text.translatable("ocelotsignyunbei.gui.ack.font.misans.label.license")));
-        b3.entries.add(new Entry(
-                Text.translatable("ocelotsignyunbei.gui.ack.font.misans.label.link"),
-                "https://hyperos.mi.com/font/zh/",
-                Text.translatable("ocelotsignyunbei.gui.ack.link.xiaomi")));
-        b3.entries.add(new Entry(
-                Text.translatable("ocelotsignyunbei.gui.ack.font.misans.label.license_link"),
-                "https://hyperos.mi.com/font/zh/faq/",
-                Text.translatable("ocelotsignyunbei.gui.ack.link.misans_license")));
-        blocks.add(b3);
-
-        // Roadgeek 2014
-        Block b4 = new Block(
-                Text.translatable("ocelotsignyunbei.gui.ack.font.roadgeek.h3"),
-                0xFF2A6F2A);
-        b4.entries.add(new Entry(Text.translatable("ocelotsignyunbei.gui.ack.font.roadgeek.label.owner")));
-        b4.entries.add(new Entry(Text.translatable("ocelotsignyunbei.gui.ack.font.roadgeek.label.license")));
-        b4.entries.add(new Entry(
-                Text.translatable("ocelotsignyunbei.gui.ack.font.roadgeek.label.link"),
-                "https://github.com/sammdot/roadgeek-fonts",
-                Text.translatable("ocelotsignyunbei.gui.ack.link.github_repo")));
-        blocks.add(b4);
-
-        // Source Han Sans
-        Block b5 = new Block(
-                Text.translatable("ocelotsignyunbei.gui.ack.font.sans.h3"),
-                0xFF2A6F2A);
-        b5.entries.add(new Entry(Text.translatable("ocelotsignyunbei.gui.ack.font.sans.label.license")));
-        b5.entries.add(new Entry(
-                Text.translatable("ocelotsignyunbei.gui.ack.font.sans.label.link"),
-                "https://github.com/adobe-fonts/source-han-sans",
-                Text.translatable("ocelotsignyunbei.gui.ack.link.github_repo")));
-        blocks.add(b5);
-
-        // Source Han Serif
-        Block b6 = new Block(
-                Text.translatable("ocelotsignyunbei.gui.ack.font.serif.h3"),
-                0xFF2A6F2A);
-        b6.entries.add(new Entry(Text.translatable("ocelotsignyunbei.gui.ack.font.serif.label.license")));
-        b6.entries.add(new Entry(
-                Text.translatable("ocelotsignyunbei.gui.ack.font.serif.label.link"),
-                "https://github.com/adobe-fonts/source-han-serif",
-                Text.translatable("ocelotsignyunbei.gui.ack.link.github_repo")));
-        blocks.add(b6);
-
         return blocks;
-    }
-
-    /**
-     * 添加一种字体声明的多行条目，并附带仓库链接。
-     */
-    private static void addFontEntries(Block b, String prefix, String repoUrl, Text repoBtnText) {
-        b.entries.add(new Entry(Text.translatable("ocelotsignyunbei.gui.ack.font." + prefix + ".h3")));
-        b.entries.add(new Entry(Text.translatable("ocelotsignyunbei.gui.ack.font." + prefix + ".label.owner")));
-        b.entries.add(new Entry(Text.translatable("ocelotsignyunbei.gui.ack.font." + prefix + ".label.license")));
-        b.entries.add(new Entry(
-                Text.translatable("ocelotsignyunbei.gui.ack.font." + prefix + ".label.link"),
-                repoUrl,
-                repoBtnText));
-    }
-
-    /**
-     * 添加字体声明条目，license 行额外附带 OFL 协议链接。
-     */
-    private static void addFontEntriesWithOflLicense(Block b, String prefix, String repoUrl) {
-        b.entries.add(new Entry(Text.translatable("ocelotsignyunbei.gui.ack.font." + prefix + ".h3")));
-        b.entries.add(new Entry(Text.translatable("ocelotsignyunbei.gui.ack.font." + prefix + ".label.license")));
-        b.entries.add(new Entry(
-                Text.translatable("ocelotsignyunbei.gui.ack.font." + prefix + ".label.license_link"),
-                "https://openfontlicense.org",
-                Text.translatable("ocelotsignyunbei.gui.ack.link.ofl")));
-        b.entries.add(new Entry(
-                Text.translatable("ocelotsignyunbei.gui.ack.font." + prefix + ".label.link"),
-                repoUrl,
-                Text.translatable("ocelotsignyunbei.gui.ack.link.github_repo")));
     }
 
     /**

@@ -78,8 +78,95 @@ public final class HomepageRenderer {
         // 免责声明
         currentY = renderDisclaimerSection(context, textRenderer, mainWidth, currentY, scrollWindowStartY, scrollWindowEndY);
 
-        currentY += 45;
+        currentY += 20;
         return currentY;
+    }
+
+    /**
+     * 获取主页/文档列表页内容总高度，用于滚动计算（与 render 一一对应）。
+     *
+     * @param mainWidth 主区域宽度
+     * @param textRenderer 文本渲染器
+     * @return 内容总高度（像素）
+     */
+    public static int getContentHeight(int mainWidth, TextRenderer textRenderer) {
+        int height = 0;
+
+        // 头图
+        int headerImageHeight = (int) (mainWidth * 0.3);
+        height += headerImageHeight + 10;
+
+        // 主标题
+        height += 26;
+
+        // 标题下划线
+        height += 20;
+
+        // 副标题
+        height += 28;
+
+        // 提示文字块
+        Text hintText = Text.translatable("ocelotsignyunbei.gui.homepage.hint");
+        List<OrderedText> hintLines = textRenderer.wrapLines(hintText, mainWidth - 40);
+        int hintBgHeight = hintLines.size() * 12 + 10;
+        height += hintBgHeight + 12;
+
+        // Introduction 章节
+        height += 10;
+        height += 22; // 章节标题
+
+        int introLineHeight = 15;
+        int introParaGap = 20;
+        String[] introKeys = {
+                "ocelotsignyunbei.gui.homepage.intro.p1",
+                "ocelotsignyunbei.gui.homepage.intro.p2",
+                "ocelotsignyunbei.gui.homepage.intro.p3"
+        };
+        for (int i = 0; i < introKeys.length; i++) {
+            Text t = Text.translatable(introKeys[i]);
+            List<OrderedText> lines = textRenderer.wrapLines(t, mainWidth - 40);
+            height += lines.size() * introLineHeight;
+            if (i < introKeys.length - 1) {
+                height += introParaGap;
+            }
+        }
+        height += 45; // 末段后的尾部间距
+
+        // Project Links 章节
+        height += 20; // 分割线间距
+        height += 5;  // 分割线到标题间距
+        height += 22; // 章节标题
+
+        // 三列卡片
+        int columnWidth = (mainWidth - 60) / 3;
+        int padding = 12;
+        int fixedCardHeight1 = calculateCardHeight(textRenderer, columnWidth, padding,
+                Text.translatable("ocelotsignyunbei.gui.homepage.yunbeiuc.title"),
+                "https://github.com/BGSDT/yunbei-urban-construction",
+                "https://bgsdt.github.io");
+        int fixedCardHeight2 = calculateCardHeight(textRenderer, columnWidth, padding,
+                Text.translatable("ocelotsignyunbei.gui.homepage.ocelotsignyunbei.title"),
+                "https://github.com/BGSDT/ocelotsignyunbei",
+                "https://bgsdt.github.io");
+        int fixedCardHeight3 = calculateCardHeight(textRenderer, columnWidth, padding,
+                Text.translatable("ocelotsignyunbei.gui.homepage.ocelotsign.title"),
+                "https://github.com/Creeper-Cola123/ocelotsign-minecraft",
+                "https://creeper-cola123.github.io/OcelotSignMod_Docs/");
+        int fixedCardHeight = Math.max(Math.max(fixedCardHeight1, fixedCardHeight2), fixedCardHeight3);
+        height += fixedCardHeight;
+        height += 25; // 卡片底部间距
+
+        // 免责声明
+        height += 10;
+        height += 22; // 章节标题
+        Text disclaimerP1 = Text.translatable("ocelotsignyunbei.gui.homepage.disclaimer.p1");
+        List<OrderedText> disclaimerLines = textRenderer.wrapLines(disclaimerP1, mainWidth - 40);
+        height += disclaimerLines.size() * 15;
+        height += 20; // 段后间距
+        height += 20; // renderDisclaimerSection 返回尾部
+        height += 20; // render 末尾间距
+
+        return height;
     }
 
     /**
@@ -133,9 +220,6 @@ public final class HomepageRenderer {
         return currentY;
     }
 
-    /**
-     * 渲染项目链接章节（双列卡片布局）。
-     */
     private static int renderLinksSection(DrawContext context, TextRenderer textRenderer, int mouseX, int mouseY,
                                           int mainWidth, int currentY, int scrollWindowStartY, int scrollWindowEndY) {
         // 分割线
@@ -149,33 +233,55 @@ public final class HomepageRenderer {
         context.drawText(textRenderer, linksTitle, UIConstants.SIDEBAR_WIDTH + 20, currentY, UIConstants.COLOR_HOMEPAGE_SECTION_TITLE, false);
         currentY += 22;
 
-        // 两列卡片布局
-        int columnWidth = (mainWidth - 60) / 2;
+        // 三列卡片布局
+        int columnWidth = (mainWidth - 60) / 3;
         int leftColumnX = UIConstants.SIDEBAR_WIDTH + 20;
-        int rightColumnX = leftColumnX + columnWidth + 20;
+        int centreColumnX = leftColumnX + columnWidth + 10;  // 添加中间列位置
+        int rightColumnX = centreColumnX + columnWidth + 10; // 修正右列位置
         int cardStartY = currentY;
 
         int padding = 12;
-        int fixedCardHeight = calculateCardHeight(textRenderer, columnWidth, padding,
-                Text.translatable("ocelotsignyunbei.gui.homepage.mishang.title"),
-                "https://github.com/SolidBlock-cn/mishanguc",
-                "https://www.mcmod.cn/class/5743.html");
+
+        // 计算三张卡片的最大高度，确保统一
+        int fixedCardHeight1 = calculateCardHeight(textRenderer, columnWidth, padding,
+                Text.translatable("ocelotsignyunbei.gui.homepage.yunbeiuc.title"),
+                "https://github.com/BGSDT/yunbei-urban-construction",
+                "https://bgsdt.github.io");
+
+        int fixedCardHeight2 = calculateCardHeight(textRenderer, columnWidth, padding,
+                Text.translatable("ocelotsignyunbei.gui.homepage.ocelotsignyunbei.title"),
+                "https://github.com/BGSDT/ocelotsignyunbei",
+                "https://bgsdt.github.io");
+
+        int fixedCardHeight3 = calculateCardHeight(textRenderer, columnWidth, padding,
+                Text.translatable("ocelotsignyunbei.gui.homepage.ocelotsign.title"),
+                "https://github.com/Creeper-Cola123/ocelotsign-minecraft",
+                "https://creeper-cola123.github.io/OcelotSignMod_Docs/");
+
+        int fixedCardHeight = Math.max(Math.max(fixedCardHeight1, fixedCardHeight2), fixedCardHeight3);
 
         int leftCardEndY = renderCard(context, textRenderer, mouseX, mouseY,
                 leftColumnX, cardStartY, columnWidth,
-                Text.translatable("ocelotsignyunbei.gui.homepage.mishang.title"),
-                "https://github.com/SolidBlock-cn/mishanguc",
-                "https://www.mcmod.cn/class/5743.html",
+                Text.translatable("ocelotsignyunbei.gui.homepage.yunbeiuc.title"),
+                "https://github.com/BGSDT/yunbei-urban-construction",
+                "https://bgsdt.github.io",
+                scrollWindowStartY, scrollWindowEndY, fixedCardHeight);
+
+        int centreCardEndY = renderCard(context, textRenderer, mouseX, mouseY,
+                centreColumnX, cardStartY, columnWidth,  // 使用中间列位置
+                Text.translatable("ocelotsignyunbei.gui.homepage.ocelotsignyunbei.title"),
+                "https://github.com/BGSDT/ocelotsignyunbei",
+                "https://bgsdt.github.io",
                 scrollWindowStartY, scrollWindowEndY, fixedCardHeight);
 
         int rightCardEndY = renderCard(context, textRenderer, mouseX, mouseY,
-                rightColumnX, cardStartY, columnWidth,
-                Text.translatable("ocelotsignyunbei.gui.homepage.ocelot.title"),
-                "https://github.com/Creeper-Cola123/ocelotsignyunbei-minecraft",
+                rightColumnX, cardStartY, columnWidth,  // 使用右列位置
+                Text.translatable("ocelotsignyunbei.gui.homepage.ocelotsign.title"),
+                "https://github.com/Creeper-Cola123/OcelotSignMod-Minecraft",
                 "https://creeper-cola123.github.io/OcelotSignMod_Docs/",
                 scrollWindowStartY, scrollWindowEndY, fixedCardHeight);
 
-        return Math.max(leftCardEndY, rightCardEndY) + 25;
+        return Math.max(Math.max(leftCardEndY, centreCardEndY), rightCardEndY) + 25;
     }
 
     /**
@@ -197,15 +303,9 @@ public final class HomepageRenderer {
         currentY = renderTextBlock(context, textRenderer, disclaimerP1, disclaimerX, disclaimerMaxWidth, currentY, scrollWindowStartY, scrollWindowEndY, UIConstants.COLOR_HOMEPAGE_BODY, disclaimerLineHeight);
         currentY += disclaimerParaGap;
 
-        Text disclaimerP2 = Text.translatable("ocelotsignyunbei.gui.homepage.disclaimer.p2");
-        currentY = renderTextBlock(context, textRenderer, disclaimerP2, disclaimerX, disclaimerMaxWidth, currentY, scrollWindowStartY, scrollWindowEndY, UIConstants.COLOR_HOMEPAGE_BODY, disclaimerLineHeight);
-        currentY += disclaimerParaGap;
-
-        Text disclaimerP3 = Text.translatable("ocelotsignyunbei.gui.homepage.disclaimer.p3");
-        currentY = renderTextBlock(context, textRenderer, disclaimerP3, disclaimerX, disclaimerMaxWidth, currentY, scrollWindowStartY, scrollWindowEndY, UIConstants.COLOR_HOMEPAGE_BODY, disclaimerLineHeight);
-
-        return currentY + 45;
+        return currentY + 20;
     }
+
 
     /**
      * 渲染文本块（支持多段落换行）。
@@ -339,15 +439,7 @@ public final class HomepageRenderer {
             return Text.empty();
         }
         if (url.contains("github.com")) {
-            if (url.contains("SolidBlock-cn/mishanguc") || url.contains("Creeper-Cola123/ocelotsignyunbei")) {
-                return Text.translatable("ocelotsignyunbei.gui.homepage.repo.label");
-            }
-        }
-        if (url.contains("mcmod.cn")) {
-            return Text.translatable("ocelotsignyunbei.gui.homepage.doc.label");
-        }
-        if (url.contains("yuque.com")) {
-            return Text.translatable("ocelotsignyunbei.gui.homepage.doc.label");
+            return Text.translatable("ocelotsignyunbei.gui.homepage.repo.label");
         }
         if (url.contains("github.io")) {
             return Text.translatable("ocelotsignyunbei.gui.homepage.doc.label");

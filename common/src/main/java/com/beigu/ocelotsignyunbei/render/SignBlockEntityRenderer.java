@@ -20,10 +20,13 @@ import net.minecraft.client.render.block.entity.BlockEntityRendererFactory;
 import net.minecraft.client.util.math.MatrixStack;
 import net.minecraft.text.Style;
 import net.minecraft.text.Text;
+import net.minecraft.text.Text.Serializer;
 import net.minecraft.util.Identifier;
 import net.minecraft.util.math.Direction;
 import net.minecraft.util.math.RotationAxis;
 import org.joml.Matrix4f;
+
+import java.util.Objects;
 
 public class SignBlockEntityRenderer implements BlockEntityRenderer<SignBlockEntity> {
     private final TextRenderer textRenderer;
@@ -37,15 +40,15 @@ public class SignBlockEntityRenderer implements BlockEntityRenderer<SignBlockEnt
         Direction facing = entity.getCachedState().get(net.minecraft.state.property.Properties.HORIZONTAL_FACING);
 
         matrices.push();
-        matrices.translate(0.5, 0.5, 0.5);
+        matrices.translate(0.5F, 0.5F, 0.5F);
         matrices.multiply(RotationAxis.POSITIVE_Y.rotationDegrees(-facing.asRotation()));
 
         Block currentBlock = entity.getCachedState().getBlock();
 
         if (RoadSignBlocks.ALL_ROAD_SIGNS.stream().anyMatch(supplier -> supplier.get() == currentBlock)) {
-            matrices.translate(0, 0, 8.0126f / 16f);
+            matrices.translate(0, 0, 8.5F / 16F);
         } else if (WallRoadSignBlocks.ALL_WALL_ROAD_SIGNS.stream().anyMatch(supplier -> supplier.get() == currentBlock)) {
-            matrices.translate(0, 0, -7.0124f / 16f);
+            matrices.translate(0, 0, -6.9F / 16F);
         }
 
         for (SignBlockEntity.TextLineData lineData : entity.getTextLines()) {
@@ -72,7 +75,7 @@ public class SignBlockEntityRenderer implements BlockEntityRenderer<SignBlockEnt
         }
 
         if (text.startsWith("-texture")) {
-            String[] parts = text.split("\\s+");
+            String[] parts = text.split("\\s+", 2);
             if (parts.length >= 2) {
                 Identifier textureId = Identifier.tryParse(parts[1]);
                 if (textureId != null) {
@@ -82,16 +85,75 @@ public class SignBlockEntityRenderer implements BlockEntityRenderer<SignBlockEnt
             }
         }
 
+        if (text.startsWith("-json")) {
+            String[] parts = text.split("\\s+", 2);
+            if (parts.length >= 2) {
+                try {
+                    Text jsonText = Serializer.fromLenientJson(parts[1]);
+                    if (jsonText != null) {
+                        renderJsonText(matrices, vertexConsumers, light, lineData, jsonText);
+                        return;
+                    }
+                } catch (Exception ignored) {}
+            }
+        }
+
         renderText(matrices, vertexConsumers, light, lineData);
+    }
+
+    private void renderJsonText(MatrixStack matrices, VertexConsumerProvider vertexConsumers, int light, SignBlockEntity.TextLineData lineData, Text jsonText) {
+        matrices.push();
+
+        float baseScale = 0.05F * lineData.getFontSize();
+        float xPos = lineData.getXOffset() / 16.0F;
+        float yPos = lineData.getYOffset() / 16.0F;
+        float zPos = lineData.getZOffset() / 16.0F;
+
+        matrices.translate(xPos, yPos, zPos);
+        matrices.scale(baseScale, -baseScale, baseScale);
+
+        Text renderText = jsonText.copy();
+        if (renderText.getStyle().getFont() == null) {
+            renderText = renderText.copy().styled((s) -> s.withFont(new Identifier("minecraft", "uniform")));
+        }
+
+        if (lineData.isBold()) {
+            renderText = renderText.copy().styled((s) -> s.withBold(true));
+        }
+        if (lineData.isItalic()) {
+            renderText = renderText.copy().styled((s) -> s.withItalic(true));
+        }
+        if (lineData.isUnderline()) {
+            renderText = renderText.copy().styled((s) -> s.withUnderline(true));
+        }
+
+        int textWidth = this.textRenderer.getWidth(renderText);
+        int textHeight = 9;
+
+        float renderX = switch (lineData.getAlignment().hAlign) {
+            case 0 -> 0.0F;
+            case 2 -> (float)(-textWidth);
+            default -> (float)(-textWidth) / 2.0F;
+        };
+        float renderY = switch (lineData.getAlignment().vAlign) {
+            case 0 -> 0.0F;
+            case 2 -> (float)(-textHeight);
+            default -> (float)(-textHeight) / 2.0F;
+        };
+
+        this.textRenderer.draw(renderText, renderX, renderY, lineData.getColor(), lineData.isShadow(),
+                matrices.peek().getPositionMatrix(), vertexConsumers, TextRenderer.TextLayerType.NORMAL, 0, light);
+
+        matrices.pop();
     }
 
     private void renderText(MatrixStack matrices, VertexConsumerProvider vertexConsumers, int light, SignBlockEntity.TextLineData lineData) {
         matrices.push();
 
-        float baseScale = 0.05f * lineData.getFontSize();
-        float xPos = lineData.getXOffset() / 16f;
-        float yPos = lineData.getYOffset() / 16f;
-        float zPos = lineData.getZOffset() / 16f;
+        float baseScale = 0.05F * lineData.getFontSize();
+        float xPos = lineData.getXOffset() / 16.0F;
+        float yPos = lineData.getYOffset() / 16.0F;
+        float zPos = lineData.getZOffset() / 16.0F;
 
         matrices.translate(xPos, yPos, zPos);
         matrices.scale(baseScale, -baseScale, baseScale);
@@ -99,21 +161,22 @@ public class SignBlockEntityRenderer implements BlockEntityRenderer<SignBlockEnt
         Style style = Style.EMPTY
                 .withBold(lineData.isBold())
                 .withItalic(lineData.isItalic())
-                .withUnderline(lineData.isUnderline());
+                .withUnderline(lineData.isUnderline())
+                .withFont(new Identifier("minecraft", "uniform"));
 
         Text renderText = Text.literal(lineData.getText()).setStyle(style);
         int textWidth = this.textRenderer.getWidth(renderText);
-        int textHeight = this.textRenderer.fontHeight;
+        int textHeight = 9;
 
         float renderX = switch (lineData.getAlignment().hAlign) {
-            case 0 -> 0;
-            case 2 -> -textWidth;
-            default -> -textWidth / 2.0f;
+            case 0 -> 0.0F;
+            case 2 -> (float)(-textWidth);
+            default -> (float)(-textWidth) / 2.0F;
         };
         float renderY = switch (lineData.getAlignment().vAlign) {
-            case 0 -> 0;
-            case 2 -> -textHeight;
-            default -> -textHeight / 2.0f;
+            case 0 -> 0.0F;
+            case 2 -> (float)(-textHeight);
+            default -> (float)(-textHeight) / 2.0F;
         };
 
         this.textRenderer.draw(renderText, renderX, renderY, lineData.getColor(), lineData.isShadow(),
@@ -124,30 +187,31 @@ public class SignBlockEntityRenderer implements BlockEntityRenderer<SignBlockEnt
 
     private void renderRect(MatrixStack matrices, SignBlockEntity.TextLineData lineData, float width, float height) {
         matrices.push();
-        float centerX = lineData.getXOffset() / 16f;
-        float centerY = lineData.getYOffset() / 16f;
-        float zPos = lineData.getZOffset() / 16f;
-        float halfW = width / 16f / 2f;
-        float halfH = height / 16f / 2f;
+        float centerX = lineData.getXOffset() / 16.0F;
+        float centerY = lineData.getYOffset() / 16.0F;
+        float zPos = lineData.getZOffset() / 16.0F;
+        float scale = lineData.getFontSize();
+        float halfW = width / 16.0F / 2.0F * scale;
+        float halfH = height / 16.0F / 2.0F * scale;
 
         float offsetX = switch (lineData.getAlignment().hAlign) {
             case 0 -> halfW;
             case 2 -> -halfW;
-            default -> 0;
+            default -> 0.0F;
         };
         float offsetY = switch (lineData.getAlignment().vAlign) {
             case 0 -> -halfH;
             case 2 -> halfH;
-            default -> 0;
+            default -> 0.0F;
         };
 
         matrices.translate(centerX + offsetX, centerY + offsetY, zPos);
 
         int color = lineData.getColor();
-        int r = (color >> 16) & 0xFF;
-        int g = (color >> 8) & 0xFF;
-        int b = color & 0xFF;
-        int a = (color >> 24) == 0 ? 255 : (color >> 24) & 0xFF;
+        int r = color >> 16 & 255;
+        int g = color >> 8 & 255;
+        int b = color & 255;
+        int a = color >> 24 == 0 ? 255 : color >> 24 & 255;
 
         Matrix4f matrix = matrices.peek().getPositionMatrix();
 
@@ -159,12 +223,12 @@ public class SignBlockEntityRenderer implements BlockEntityRenderer<SignBlockEnt
         Tessellator tessellator = Tessellator.getInstance();
         BufferBuilder buffer = tessellator.getBuffer();
         buffer.begin(VertexFormat.DrawMode.TRIANGLES, VertexFormats.POSITION_COLOR);
-        buffer.vertex(matrix, -halfW, -halfH, 0).color(r, g, b, a).next();
-        buffer.vertex(matrix, halfW, -halfH, 0).color(r, g, b, a).next();
-        buffer.vertex(matrix, halfW, halfH, 0).color(r, g, b, a).next();
-        buffer.vertex(matrix, -halfW, -halfH, 0).color(r, g, b, a).next();
-        buffer.vertex(matrix, halfW, halfH, 0).color(r, g, b, a).next();
-        buffer.vertex(matrix, -halfW, halfH, 0).color(r, g, b, a).next();
+        buffer.vertex(matrix, -halfW, -halfH, 0.0F).color(r, g, b, a).next();
+        buffer.vertex(matrix, halfW, -halfH, 0.0F).color(r, g, b, a).next();
+        buffer.vertex(matrix, halfW, halfH, 0.0F).color(r, g, b, a).next();
+        buffer.vertex(matrix, -halfW, -halfH, 0.0F).color(r, g, b, a).next();
+        buffer.vertex(matrix, halfW, halfH, 0.0F).color(r, g, b, a).next();
+        buffer.vertex(matrix, -halfW, halfH, 0.0F).color(r, g, b, a).next();
         BufferRenderer.drawWithGlobalProgram(buffer.end());
 
         RenderSystem.disableBlend();
@@ -176,35 +240,35 @@ public class SignBlockEntityRenderer implements BlockEntityRenderer<SignBlockEnt
     private void renderTexture(MatrixStack matrices, VertexConsumerProvider vertexConsumers, int light, int overlay, SignBlockEntity.TextLineData lineData, Identifier textureId) {
         matrices.push();
 
-        float xPos = lineData.getXOffset() / 16f;
-        float yPos = lineData.getYOffset() / 16f;
-        float zPos = lineData.getZOffset() / 16f;
+        float xPos = lineData.getXOffset() / 16.0F;
+        float yPos = lineData.getYOffset() / 16.0F;
+        float zPos = lineData.getZOffset() / 16.0F;
 
         matrices.translate(xPos, yPos, zPos);
 
-        float imageSize = 0.4f * lineData.getFontSize();
-        float halfSize = imageSize / 2f;
+        float imageSize = 0.4F * lineData.getFontSize();
+        float halfSize = imageSize / 2.0F;
 
         float offsetX = switch (lineData.getAlignment().hAlign) {
             case 0 -> halfSize;
             case 2 -> -halfSize;
-            default -> 0;
+            default -> 0.0F;
         };
         float offsetY = switch (lineData.getAlignment().vAlign) {
             case 0 -> -halfSize;
             case 2 -> halfSize;
-            default -> 0;
+            default -> 0.0F;
         };
 
-        matrices.translate(offsetX, offsetY, 0);
+        matrices.translate(offsetX, offsetY, 0.0F);
 
         VertexConsumer consumer = vertexConsumers.getBuffer(RenderLayer.getEntityCutout(textureId));
         Matrix4f matrix = matrices.peek().getPositionMatrix();
 
-        consumer.vertex(matrix, -halfSize, -halfSize, 0).color(255, 255, 255, 255).texture(0.0f, 1.0f).overlay(overlay).light(light).normal(0, 0, 1).next();
-        consumer.vertex(matrix, halfSize, -halfSize, 0).color(255, 255, 255, 255).texture(1.0f, 1.0f).overlay(overlay).light(light).normal(0, 0, 1).next();
-        consumer.vertex(matrix, halfSize, halfSize, 0).color(255, 255, 255, 255).texture(1.0f, 0.0f).overlay(overlay).light(light).normal(0, 0, 1).next();
-        consumer.vertex(matrix, -halfSize, halfSize, 0).color(255, 255, 255, 255).texture(0.0f, 0.0f).overlay(overlay).light(light).normal(0, 0, 1).next();
+        consumer.vertex(matrix, -halfSize, -halfSize, 0.0F).color(255, 255, 255, 255).texture(0.0F, 1.0F).overlay(overlay).light(light).normal(0.0F, 0.0F, 1.0F).next();
+        consumer.vertex(matrix, halfSize, -halfSize, 0.0F).color(255, 255, 255, 255).texture(1.0F, 1.0F).overlay(overlay).light(light).normal(0.0F, 0.0F, 1.0F).next();
+        consumer.vertex(matrix, halfSize, halfSize, 0.0F).color(255, 255, 255, 255).texture(1.0F, 0.0F).overlay(overlay).light(light).normal(0.0F, 0.0F, 1.0F).next();
+        consumer.vertex(matrix, -halfSize, halfSize, 0.0F).color(255, 255, 255, 255).texture(0.0F, 0.0F).overlay(overlay).light(light).normal(0.0F, 0.0F, 1.0F).next();
 
         matrices.pop();
     }

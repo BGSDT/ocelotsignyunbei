@@ -36,52 +36,13 @@ public final class PatternRegistry {
         PatternAndFontOverlay.initMishangPatterns();
         PatternAndFontOverlay.H2Category patternCategory = new PatternAndFontOverlay.H2Category(Text.translatable("ocelotsignyunbei.gui.tabs.patterns"));
 
-        PatternAndFontOverlay.H3Category mishangCategory = new PatternAndFontOverlay.H3Category(Text.translatable("ocelotsignyunbei.gui.categories.mishang_builtin"));
-        mishangCategory.addSection(new PatternAndFontOverlay.H4Section(Text.translatable("ocelotsignyunbei.gui.sections.rect"),
+        PatternAndFontOverlay.H3Category yunbeiucCategory = new PatternAndFontOverlay.H3Category(Text.translatable("ocelotsignyunbei.gui.categories.yunbeiuc_builtin"));
+        yunbeiucCategory.addSection(new PatternAndFontOverlay.H4Section(Text.translatable("ocelotsignyunbei.gui.sections.rect"),
                 Text.translatable("ocelotsignyunbei.gui.sections.rect.desc"),
                 new Identifier("ocelotsignyunbei", "textures/mishanguc_patterns/"))
                 .setWhitelistMode()
                 .addWhitelistItem(new Identifier("ocelotsignyunbei", "textures/mishanguc_patterns/rect.png"),
                         "-rect <长> <宽>", Text.translatable("ocelotsignyunbei.gui.pattern.rect")));
-
-        mishangCategory.addSection(new PatternAndFontOverlay.H4Section(Text.translatable("ocelotsignyunbei.gui.sections.mishang_patterns"),
-                Text.translatable("ocelotsignyunbei.gui.sections.mishang_patterns.desc"),
-                new Identifier("ocelotsignyunbei", "textures/mishanguc_patterns/"))
-                .setWhitelistMode()
-                .addWhitelistItem(new Identifier("ocelotsignyunbei", "textures/mishanguc_patterns/arrow-left.png"), "-pattern al", Text.translatable("ocelotsignyunbei.gui.pattern.arrow_left"))
-                .addWhitelistItem(new Identifier("ocelotsignyunbei", "textures/mishanguc_patterns/arrow-right.png"), "-pattern ar", Text.translatable("ocelotsignyunbei.gui.pattern.arrow_right"))
-                .addWhitelistItem(new Identifier("ocelotsignyunbei", "textures/mishanguc_patterns/arrow-up.png"), "-pattern au", Text.translatable("ocelotsignyunbei.gui.pattern.arrow_up"))
-                .addWhitelistItem(new Identifier("ocelotsignyunbei", "textures/mishanguc_patterns/arrow-down.png"), "-pattern ad", Text.translatable("ocelotsignyunbei.gui.pattern.arrow_down"))
-                .addWhitelistItem(new Identifier("ocelotsignyunbei", "textures/mishanguc_patterns/arrow-left-thin.png"), "-pattern arrow-left-thin", Text.translatable("ocelotsignyunbei.gui.pattern.arrow_left_thin"))
-                .addWhitelistItem(new Identifier("ocelotsignyunbei", "textures/mishanguc_patterns/arrow-right-thin.png"), "-pattern arrow-right-thin", Text.translatable("ocelotsignyunbei.gui.pattern.arrow_right_thin"))
-                .addWhitelistItem(new Identifier("ocelotsignyunbei", "textures/mishanguc_patterns/arrow-up-thin.png"), "-pattern arrow-up-thin", Text.translatable("ocelotsignyunbei.gui.pattern.arrow_up_thin"))
-                .addWhitelistItem(new Identifier("ocelotsignyunbei", "textures/mishanguc_patterns/arrow-down-thin.png"), "-pattern arrow-down-thin", Text.translatable("ocelotsignyunbei.gui.pattern.arrow_down_thin"))
-                .addWhitelistItem(new Identifier("ocelotsignyunbei", "textures/mishanguc_patterns/arrow-left-up.png"), "-pattern alu", Text.translatable("ocelotsignyunbei.gui.pattern.arrow_left_up"))
-                .addWhitelistItem(new Identifier("ocelotsignyunbei", "textures/mishanguc_patterns/arrow-right-up.png"), "-pattern aru", Text.translatable("ocelotsignyunbei.gui.pattern.arrow_right_up"))
-                .addWhitelistItem(new Identifier("ocelotsignyunbei", "textures/mishanguc_patterns/arrow-left-down.png"), "-pattern ald", Text.translatable("ocelotsignyunbei.gui.pattern.arrow_left_down"))
-                .addWhitelistItem(new Identifier("ocelotsignyunbei", "textures/mishanguc_patterns/arrow-right-down.png"), "-pattern ard", Text.translatable("ocelotsignyunbei.gui.pattern.arrow_right_down"))
-                .addWhitelistItem(new Identifier("ocelotsignyunbei", "textures/mishanguc_patterns/arrow-left-turn-up.png"), "-pattern altu", Text.translatable("ocelotsignyunbei.gui.pattern.arrow_left_turn_up"))
-                .addWhitelistItem(new Identifier("ocelotsignyunbei", "textures/mishanguc_patterns/arrow-right-turn-up.png"), "-pattern artu", Text.translatable("ocelotsignyunbei.gui.pattern.arrow_right_turn_up"))
-                .addWhitelistItem(new Identifier("ocelotsignyunbei", "textures/mishanguc_patterns/arrow-left-turn-down.png"), "-pattern altd", Text.translatable("ocelotsignyunbei.gui.pattern.arrow_left_turn_down"))
-                .addWhitelistItem(new Identifier("ocelotsignyunbei", "textures/mishanguc_patterns/arrow-right-turn-down.png"), "-pattern artd", Text.translatable("ocelotsignyunbei.gui.pattern.arrow_right_turn_down"))
-                .addWhitelistItem(new Identifier("ocelotsignyunbei", "textures/mishanguc_patterns/arrow-left-right.png"), "-pattern alr", Text.translatable("ocelotsignyunbei.gui.pattern.arrow_left_right"))
-                .addWhitelistItem(new Identifier("ocelotsignyunbei", "textures/mishanguc_patterns/arrow-up-down.png"), "-pattern aud", Text.translatable("ocelotsignyunbei.gui.pattern.arrow_up_down"))
-                .addWhitelistItem(new Identifier("ocelotsignyunbei", "textures/mishanguc_patterns/circle-small.png"), "-pattern circle-small", Text.translatable("ocelotsignyunbei.gui.pattern.circle_small"))
-                .addWhitelistItem(new Identifier("ocelotsignyunbei", "textures/mishanguc_patterns/circle-medium.png"), "-pattern O", Text.translatable("ocelotsignyunbei.gui.pattern.circle_medium"))
-                .addWhitelistItem(new Identifier("ocelotsignyunbei", "textures/mishanguc_patterns/ban.png"), "-pattern ban", Text.translatable("ocelotsignyunbei.gui.pattern.ban"))
-                .addWhitelistItem(new Identifier("ocelotsignyunbei", "textures/mishanguc_patterns/u-turn-left-down.png"), "-pattern uld", Text.translatable("ocelotsignyunbei.gui.pattern.u_turn_left_down"))
-                .addWhitelistItem(new Identifier("ocelotsignyunbei", "textures/mishanguc_patterns/u-turn-right-down.png"), "-pattern urd", Text.translatable("ocelotsignyunbei.gui.pattern.u_turn_right_down"))
-                .addWhitelistItem(new Identifier("ocelotsignyunbei", "textures/mishanguc_patterns/u-turn-left-up.png"), "-pattern ulu", Text.translatable("ocelotsignyunbei.gui.pattern.u_turn_left_up"))
-                .addWhitelistItem(new Identifier("ocelotsignyunbei", "textures/mishanguc_patterns/u-turn-right-up.png"), "-pattern uru", Text.translatable("ocelotsignyunbei.gui.pattern.u_turn_right_up"))
-                .addWhitelistItem(new Identifier("ocelotsignyunbei", "textures/mishanguc_patterns/cross-small.png"), "-pattern cross-small", Text.translatable("ocelotsignyunbei.gui.pattern.cross_small"))
-                .addWhitelistItem(new Identifier("ocelotsignyunbei", "textures/mishanguc_patterns/cross-medium.png"), "-pattern X", Text.translatable("ocelotsignyunbei.gui.pattern.cross_medium"))
-                .addWhitelistItem(new Identifier("ocelotsignyunbei", "textures/mishanguc_patterns/cross-large.png"), "-pattern cross-large", Text.translatable("ocelotsignyunbei.gui.pattern.cross_large"))
-                .addWhitelistItem(new Identifier("ocelotsignyunbei", "textures/mishanguc_patterns/square-small.png"), "-pattern square-small", Text.translatable("ocelotsignyunbei.gui.pattern.square_small"))
-                .addWhitelistItem(new Identifier("ocelotsignyunbei", "textures/mishanguc_patterns/square-medium.png"), "-pattern square", Text.translatable("ocelotsignyunbei.gui.pattern.square_medium"))
-                .addWhitelistItem(new Identifier("ocelotsignyunbei", "textures/mishanguc_patterns/square-large.png"), "-pattern square-large", Text.translatable("ocelotsignyunbei.gui.pattern.square_large"))
-                .addWhitelistItem(new Identifier("ocelotsignyunbei", "textures/mishanguc_patterns/square-slant-small.png"), "-pattern small-slant-square", Text.translatable("ocelotsignyunbei.gui.pattern.square_slant_small"))
-                .addWhitelistItem(new Identifier("ocelotsignyunbei", "textures/mishanguc_patterns/square-slant-medium.png"), "-pattern medium-slant-square", Text.translatable("ocelotsignyunbei.gui.pattern.square_slant_medium"))
-                .addWhitelistItem(new Identifier("ocelotsignyunbei", "textures/mishanguc_patterns/square-slant-large.png"), "-pattern large-slant-square", Text.translatable("ocelotsignyunbei.gui.pattern.square_slant_large")));
 
         PatternAndFontOverlay.H3Category modCategory = new PatternAndFontOverlay.H3Category(Text.translatable("ocelotsignyunbei.gui.categories.ocelot_builtin"));
 
@@ -99,7 +60,7 @@ public final class PatternRegistry {
                 Text.literal(""), new Identifier("ocelotsignyunbei", "patterns/"))
                 .setCustomJsonPath("ocelotsignyunbei:patterns/custom_patterns.json"));
 
-        patternCategory.addSubCategory(mishangCategory);
+        patternCategory.addSubCategory(yunbeiucCategory);
         patternCategory.addSubCategory(modCategory);
         patternCategory.addSubCategory(customPatternCategory);
 
@@ -213,17 +174,6 @@ public final class PatternRegistry {
 
         parent.addSection(new PatternAndFontOverlay.H4Section(Text.translatable("ocelotsignyunbei.gui.sections.misc_signs"), Text.literal(""),
                 new Identifier("ocelotsignyunbei", "textures/sign/road/extra/")));
-
-        parent.addSection(new PatternAndFontOverlay.H4Section(Text.translatable("ocelotsignyunbei.gui.sections.road_arrow_style_1"), Text.translatable("ocelotsignyunbei.gui.sections.road_arrow_style_1.desc"),
-                new Identifier("ocelotsignyunbei", "textures/block/roadmark_large/")));
-
-        parent.addSection(new PatternAndFontOverlay.H4Section(Text.translatable("ocelotsignyunbei.gui.sections.road_arrow_style_2"), Text.translatable("ocelotsignyunbei.gui.sections.road_arrow_style_2.desc"),
-                new Identifier("ocelotsignyunbei", "textures/block/roadmark_style_2/")));
-
-        parent.addSection(new PatternAndFontOverlay.H4Section(Text.translatable("ocelotsignyunbei.gui.sections.road_arrow_style_3"), Text.translatable("ocelotsignyunbei.gui.sections.road_arrow_style_3.desc"),
-                new Identifier("ocelotsignyunbei", "textures/block/roadmark_style_3/")));
-
-        parent.addSection(new PatternAndFontOverlay.H4Section(Text.translatable("ocelotsignyunbei.gui.sections.road_mark_lines"), Text.literal(""), new Identifier("mishanguc", "textures/block/")).setExtensionFilter(PatternAndFontOverlay.FilterMode.WHITELIST, "white_and_yellow_double_right_angle_line.png", "white_and_yellow_right_angle_line.png", "white_auto_bevel_angle_line.png", "white_auto_right_angle_line.png", "white_bevel_angle_double_line.png", "white_bevel_angle_line.png", "white_bevel_angle_thick_line.png", "white_bi_bevel_angle_line_to_straight_double_line.png", "white_cross_line.png", "white_double_joint_line.png", "white_double_joint_line_with_offset_side.png", "white_half_double_line.png", "white_ink.png", "white_joint_line.png", "white_joint_line_with_double_side.png", "white_joint_line_with_offset_side.png", "white_joint_line_with_offset_yellow_side.png", "white_joint_line_with_thick_side.png", "white_joint_line_with_yellow_double_side.png", "white_joint_line_with_yellow_side.png", "white_light.png", "white_light_emission.png", "white_offset_in_bevel_angle_line.png", "white_offset_in_right_angle_line.png", "white_offset_out_bevel_angle_line.png", "white_offset_out_right_angle_line.png", "white_offset_straight_line.png", "white_offset_straight_line2.png", "white_pure.png", "white_right_angle_line.png", "white_right_angle_line_with_one_part_offset_in.png", "white_right_angle_line_with_one_part_offset_out.png", "white_straight_double_line.png", "white_straight_line.png", "white_straight_thick_line.png", "white_thick_and_normal_right_angle_line.png", "white_thick_and_yellow_double_right_angle_line.png", "white_thick_and_yellow_right_angle_line.png", "white_thick_joint_line.png", "white_thick_joint_line_with_offset_side.png", "white_thick_joint_line_with_offset_yellow_side.png", "white_thick_joint_line_with_yellow_double_side.png", "white_thick_joint_line_with_yellow_side.png", "white_unknown_line.png", "white_yellow_double_straight_line.png", "yellow_bevel_angle_double_line.png", "yellow_bevel_angle_line.png", "yellow_bevel_angle_thick_line.png", "yellow_cross_line.png", "yellow_half_double_line.png", "yellow_ink.png", "yellow_joint_line.png", "yellow_joint_line_with_offset_side.png", "yellow_joint_line_with_offset_yellow_side.png", "yellow_joint_line_with_white_side.png", "yellow_light.png", "yellow_offset_in_bevel_angle_line.png", "yellow_offset_in_right_angle_line.png", "yellow_offset_out_bevel_angle_line.png", "yellow_offset_out_right_angle_line.png", "yellow_offset_straight_line.png", "yellow_offset_straight_line2.png", "yellow_right_angle_line.png", "yellow_right_angle_line_with_one_part_offset_in.png", "yellow_right_angle_line_with_one_part_offset_out.png", "yellow_straight_double_line.png", "yellow_straight_line.png", "yellow_straight_thick_line.png"));
     }
 
     // 添加公共场所标志分区
