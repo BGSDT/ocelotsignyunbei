@@ -1,17 +1,17 @@
 modLoader = "javafml"
 loaderVersion = "[47,)"
-#issueTrackerURL = ""
-license = ""
+issueTrackerURL = "https://github.com/BGSDT/ocelotsignyunbei/issues"
+license = "LGPL-v3"
 
 [[mods]]
 modId = "ocelotsignyunbei"
 version = "${version}"
-displayName = "YunbeiUC:OcelotSign"
+displayName = "YunbeiUC: Ocelot Sign"
 authors = "Beigu, Yomi_307, Ocelot Creeper Cola"
 description = '''
 As a major expansion of the yunbeiuc ecosystem, this mod focuses on road traffic guidance. It features standard road signs from the Chinese Mainland, public information symbols, custom sign blocks, and matching support pillars.
 '''
-#logoFile = ""
+logoFile = "icon.png"
 
 [[dependencies.ocelotsignyunbei]]
 modId = "forge"

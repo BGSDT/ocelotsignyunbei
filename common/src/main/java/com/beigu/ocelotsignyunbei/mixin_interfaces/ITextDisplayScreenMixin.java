@@ -1,6 +1,6 @@
 package com.beigu.ocelotsignyunbei.mixin_interfaces;
 
-public interface ICustomSignScreenMixin {
+public interface ITextDisplayScreenMixin {
     void ocelotsign$addTextLine(String text);
     void ocelotsign$clearCurrentLine();
     void ocelotsign$removeCurrentLine();

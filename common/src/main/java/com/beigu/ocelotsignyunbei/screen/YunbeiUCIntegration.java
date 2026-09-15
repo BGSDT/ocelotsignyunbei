@@ -1,6 +1,6 @@
 package com.beigu.ocelotsignyunbei.screen;
 
-import com.beigu.ocelotsignyunbei.mixin_interfaces.ICustomSignScreenMixin;
+import com.beigu.ocelotsignyunbei.mixin_interfaces.ITextDisplayScreenMixin;
 import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.font.TextRenderer;
 import net.minecraft.client.gui.DrawContext;
@@ -182,7 +182,7 @@ public final class YunbeiUCIntegration {
      */
     private static void insertTextToScreen(String text) {
         MinecraftClient client = MinecraftClient.getInstance();
-        if (client.currentScreen instanceof ICustomSignScreenMixin mixin) {
+        if (client.currentScreen instanceof ITextDisplayScreenMixin mixin) {
             mixin.ocelotsign$clearCurrentLine();
             mixin.ocelotsign$appendTextToCurrentLine(text);
             PatternAndFontOverlay.isVisible = false;

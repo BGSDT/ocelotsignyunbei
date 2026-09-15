@@ -1,9 +1,9 @@
 package com.beigu.ocelotsignyunbei.mixin;
 
-import com.beigu.ocelotsignyunbei.mixin_interfaces.ICustomSignScreenMixin;
+import com.beigu.ocelotsignyunbei.mixin_interfaces.ITextDisplayScreenMixin;
 import com.beigu.ocelotsignyunbei.screen.PatternAndFontOverlay;
 import com.beigu.yunbeiuc.entity.CustomSignBlockEntity.TextLineData;
-import com.beigu.yunbeiuc.screen.CustomSignScreen;
+import com.beigu.yunbeiuc.screen.TextDisplayScreen;
 import net.minecraft.client.gui.screen.Screen;
 import net.minecraft.client.gui.widget.ButtonWidget;
 import net.minecraft.client.gui.widget.TextFieldWidget;
@@ -18,13 +18,14 @@ import java.lang.reflect.Field;
 import java.lang.reflect.Method;
 import java.util.List;
 
-@Mixin(CustomSignScreen.class)
-public abstract class CustomSignScreenMixin extends Screen implements ICustomSignScreenMixin {
+// 目标类改为新的 TextDisplayScreen
+@Mixin(TextDisplayScreen.class)
+public abstract class TextDisplayScreenMixin extends Screen implements ITextDisplayScreenMixin {
 
     @Unique
     private ButtonWidget ocelotsign$advancedButton;
 
-    protected CustomSignScreenMixin(Text title) {
+    protected TextDisplayScreenMixin(Text title) {
         super(title);
     }
 
@@ -32,18 +33,10 @@ public abstract class CustomSignScreenMixin extends Screen implements ICustomSig
 
     @Inject(method = "render", at = @At("HEAD"))
     private void beforeRender(net.minecraft.client.gui.DrawContext context, int mouseX, int mouseY, float delta, CallbackInfo ci) {
-        boolean isNormalEditMode = false;
-        ButtonWidget clearFormatButton = null;
+        // 以对齐分类按钮作为锚点：分类按钮组仅在正常编辑模式下可见
+        ButtonWidget alignCatButton = ocelotsign$getAlignCatButton();
 
-        for (var child : this.children()) {
-            if (child instanceof ButtonWidget btn) {
-                if ("✕".equals(btn.getMessage().getString())) {
-                    isNormalEditMode = true;
-                    clearFormatButton = btn;
-                    break;
-                }
-            }
-        }
+        boolean isNormalEditMode = alignCatButton != null && alignCatButton.visible;
 
         if (isNormalEditMode) {
             if (ocelotsign$advancedButton == null) {
@@ -56,8 +49,9 @@ public abstract class CustomSignScreenMixin extends Screen implements ICustomSig
                 ).dimensions(0, 0, 20, 20).build();
             }
 
-            int cx = clearFormatButton.getX() + clearFormatButton.getWidth() + 5;
-            int cy = clearFormatButton.getY();
+            // 放到对齐分类按钮的右侧
+            int cx = alignCatButton.getX() + alignCatButton.getWidth() + 5;
+            int cy = alignCatButton.getY();
             ocelotsign$advancedButton.setPosition(cx, cy);
 
             boolean buttonExists = false;
@@ -80,9 +74,20 @@ public abstract class CustomSignScreenMixin extends Screen implements ICustomSig
     // ==================== 反射辅助方法 ====================
 
     @Unique
+    private ButtonWidget ocelotsign$getAlignCatButton() {
+        try {
+            Field field = TextDisplayScreen.class.getDeclaredField("alignCatButton");
+            field.setAccessible(true);
+            return (ButtonWidget) field.get(this);
+        } catch (Exception e) {
+            return null;
+        }
+    }
+
+    @Unique
     private int ocelotsign$getSelectedIndex() {
         try {
-            Field field = CustomSignScreen.class.getDeclaredField("selectedIndex");
+            Field field = TextDisplayScreen.class.getDeclaredField("selectedIndex");
             field.setAccessible(true);
             return (int) field.get(this);
         } catch (Exception e) {
@@ -94,7 +99,7 @@ public abstract class CustomSignScreenMixin extends Screen implements ICustomSig
     @SuppressWarnings("unchecked")
     private List<Object> ocelotsign$getTextLineWidgets() {
         try {
-            Field field = CustomSignScreen.class.getDeclaredField("textLineWidgets");
+            Field field = TextDisplayScreen.class.getDeclaredField("textLineWidgets");
             field.setAccessible(true);
             return (List<Object>) field.get(this);
         } catch (Exception e) {
@@ -105,7 +110,7 @@ public abstract class CustomSignScreenMixin extends Screen implements ICustomSig
     @Unique
     private List<TextLineData> ocelotsign$getBlockEntityTextLines() {
         try {
-            Field blockEntityField = CustomSignScreen.class.getDeclaredField("blockEntity");
+            Field blockEntityField = TextDisplayScreen.class.getDeclaredField("blockEntity");
             blockEntityField.setAccessible(true);
             Object blockEntity = blockEntityField.get(this);
             Method getTextLinesMethod = blockEntity.getClass().getMethod("getTextLines");
@@ -120,7 +125,7 @@ public abstract class CustomSignScreenMixin extends Screen implements ICustomSig
     @Unique
     private TextFieldWidget ocelotsign$getTextField() {
         try {
-            Field field = CustomSignScreen.class.getDeclaredField("textField");
+            Field field = TextDisplayScreen.class.getDeclaredField("textField");
             field.setAccessible(true);
             return (TextFieldWidget) field.get(this);
         } catch (Exception e) {
@@ -131,7 +136,7 @@ public abstract class CustomSignScreenMixin extends Screen implements ICustomSig
     @Unique
     private List<ButtonWidget> ocelotsign$getTextButtons() {
         try {
-            Field field = CustomSignScreen.class.getDeclaredField("textButtons");
+            Field field = TextDisplayScreen.class.getDeclaredField("textButtons");
             field.setAccessible(true);
             @SuppressWarnings("unchecked")
             List<ButtonWidget> buttons = (List<ButtonWidget>) field.get(this);
@@ -144,11 +149,11 @@ public abstract class CustomSignScreenMixin extends Screen implements ICustomSig
     @Unique
     private void ocelotsign$refreshPanels() {
         try {
-            Method refreshTopPanel = CustomSignScreen.class.getDeclaredMethod("refreshTopPanel");
+            Method refreshTopPanel = TextDisplayScreen.class.getDeclaredMethod("refreshTopPanel");
             refreshTopPanel.setAccessible(true);
             refreshTopPanel.invoke(this);
 
-            Method refreshBottomPanel = CustomSignScreen.class.getDeclaredMethod("refreshBottomPanel");
+            Method refreshBottomPanel = TextDisplayScreen.class.getDeclaredMethod("refreshBottomPanel");
             refreshBottomPanel.setAccessible(true);
             refreshBottomPanel.invoke(this);
         } catch (Exception ignored) {}
@@ -157,11 +162,11 @@ public abstract class CustomSignScreenMixin extends Screen implements ICustomSig
     @Unique
     private void ocelotsign$syncAndSend() {
         try {
-            Method syncAndUpdateClient = CustomSignScreen.class.getDeclaredMethod("syncAndUpdateClient");
+            Method syncAndUpdateClient = TextDisplayScreen.class.getDeclaredMethod("syncAndUpdateClient");
             syncAndUpdateClient.setAccessible(true);
             syncAndUpdateClient.invoke(this);
 
-            Method sendUpdateToServer = CustomSignScreen.class.getDeclaredMethod("sendUpdateToServer");
+            Method sendUpdateToServer = TextDisplayScreen.class.getDeclaredMethod("sendUpdateToServer");
             sendUpdateToServer.setAccessible(true);
             sendUpdateToServer.invoke(this);
         } catch (Exception ignored) {}
@@ -172,11 +177,11 @@ public abstract class CustomSignScreenMixin extends Screen implements ICustomSig
         try {
             List<Object> widgets = ocelotsign$getTextLineWidgets();
             if (widgets == null) return;
-            Field maxVisibleField = CustomSignScreen.class.getDeclaredField("MAX_VISIBLE_TABS");
+            Field maxVisibleField = TextDisplayScreen.class.getDeclaredField("MAX_VISIBLE_TABS");
             maxVisibleField.setAccessible(true);
             int maxVisible = maxVisibleField.getInt(null);
 
-            Field topScrollField = CustomSignScreen.class.getDeclaredField("topScrollOffset");
+            Field topScrollField = TextDisplayScreen.class.getDeclaredField("topScrollOffset");
             topScrollField.setAccessible(true);
             topScrollField.set(this, Math.max(0, widgets.size() - maxVisible));
         } catch (Exception ignored) {}
@@ -219,8 +224,7 @@ public abstract class CustomSignScreenMixin extends Screen implements ICustomSig
             List<ButtonWidget> textButtons = ocelotsign$getTextButtons();
             int idx = ocelotsign$getSelectedIndex();
             if (textButtons != null && idx >= 0) {
-                // 计算按钮索引（考虑 topScrollOffset）
-                Field topScrollField = CustomSignScreen.class.getDeclaredField("topScrollOffset");
+                Field topScrollField = TextDisplayScreen.class.getDeclaredField("topScrollOffset");
                 topScrollField.setAccessible(true);
                 int topScrollOffset = (int) topScrollField.get(this);
 
@@ -232,7 +236,7 @@ public abstract class CustomSignScreenMixin extends Screen implements ICustomSig
             }
 
             // 3. 调用 refreshTopPanel 重建按钮（确保完全同步）
-            Method refreshTopPanel = CustomSignScreen.class.getDeclaredMethod("refreshTopPanel");
+            Method refreshTopPanel = TextDisplayScreen.class.getDeclaredMethod("refreshTopPanel");
             refreshTopPanel.setAccessible(true);
             refreshTopPanel.invoke(this);
 
@@ -252,11 +256,11 @@ public abstract class CustomSignScreenMixin extends Screen implements ICustomSig
             TextLineData newData = new TextLineData(text);
             blockLines.add(newData);
 
-            Class<?> widgetClass = Class.forName("com.beigu.yunbeiuc.screen.CustomSignScreen$TextLineWidget");
+            Class<?> widgetClass = Class.forName("com.beigu.yunbeiuc.screen.TextDisplayScreen$TextLineWidget");
             Object newWidget = widgetClass.getDeclaredConstructor(TextLineData.class).newInstance(newData);
             widgets.add(newWidget);
 
-            Field selectedField = CustomSignScreen.class.getDeclaredField("selectedIndex");
+            Field selectedField = TextDisplayScreen.class.getDeclaredField("selectedIndex");
             selectedField.setAccessible(true);
             selectedField.set(this, widgets.size() - 1);
 
@@ -302,7 +306,7 @@ public abstract class CustomSignScreenMixin extends Screen implements ICustomSig
             widgets.remove(idx);
             blockLines.remove(idx);
 
-            Field selectedField = CustomSignScreen.class.getDeclaredField("selectedIndex");
+            Field selectedField = TextDisplayScreen.class.getDeclaredField("selectedIndex");
             selectedField.setAccessible(true);
             if (widgets.isEmpty()) {
                 selectedField.set(this, -1);
@@ -310,7 +314,7 @@ public abstract class CustomSignScreenMixin extends Screen implements ICustomSig
                 selectedField.set(this, widgets.size() - 1);
             }
 
-            Field topScrollField = CustomSignScreen.class.getDeclaredField("topScrollOffset");
+            Field topScrollField = TextDisplayScreen.class.getDeclaredField("topScrollOffset");
             topScrollField.setAccessible(true);
             if (widgets.isEmpty()) {
                 topScrollField.set(this, 0);
@@ -332,7 +336,6 @@ public abstract class CustomSignScreenMixin extends Screen implements ICustomSig
         String currentText = data.getText();
         data.setText(currentText + text);
 
-        // 同步 UI（输入框 + 顶部按钮文本）
         ocelotsign$syncUI();
         ocelotsign$syncAndSend();
     }
@@ -345,7 +348,6 @@ public abstract class CustomSignScreenMixin extends Screen implements ICustomSig
 
         data.setText(text);
 
-        // 同步 UI（输入框 + 顶部按钮文本）
         ocelotsign$syncUI();
         ocelotsign$syncAndSend();
     }

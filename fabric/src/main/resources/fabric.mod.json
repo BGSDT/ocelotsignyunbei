@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "id": "ocelotsignyunbei",
   "version": "${version}",
-  "name": "YunbeiUC:OcelotSign",
+  "name": "YunbeiUC: Ocelot Sign",
   "description": "As a major expansion of the yunbeiuc ecosystem, this mod focuses on road traffic guidance. It features standard road signs from the Chinese Mainland, public information symbols, custom sign blocks, and matching support pillars.",
   "authors": [
     "Beigu",

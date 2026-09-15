@@ -16,7 +16,7 @@ import net.minecraft.world.BlockView;
 import net.minecraft.world.WorldAccess;
 import org.jetbrains.annotations.Nullable;
 
-public class RoadSignBlock extends com.beigu.yunbeiuc.block.custom.sign.CustomSignBlock {
+public class RoadSignBlock extends com.beigu.yunbeiuc.block.custom.sign.CustomTextDisplayBlock {
 
     public static final VoxelShape SHAPE_N = Block.createCuboidShape(0, 0, 0, 16, 16, 3);
     public static final VoxelShape SHAPE_S = Block.createCuboidShape(0, 0, 13, 16, 16, 16);
