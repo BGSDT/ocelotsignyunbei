@@ -7,6 +7,7 @@ import net.minecraft.block.ShapeContext;
 import net.minecraft.block.entity.BlockEntity;
 import net.minecraft.item.ItemPlacementContext;
 import net.minecraft.state.StateManager;
+import net.minecraft.state.property.Properties;
 import net.minecraft.text.Text;
 import net.minecraft.util.BlockRotation;
 import net.minecraft.util.math.BlockPos;
@@ -25,7 +26,7 @@ public class WallRoadSignBlock extends com.beigu.yunbeiuc.block.custom.sign.Cust
 
     public WallRoadSignBlock(Settings settings) {
         super(settings);
-        this.setDefaultState(this.getStateManager().getDefaultState().with(FACING, Direction.NORTH));
+        this.setDefaultState(this.getStateManager().getDefaultState().with(Properties.HORIZONTAL_FACING, Direction.NORTH));
     }
 
     @Override
@@ -40,7 +41,7 @@ public class WallRoadSignBlock extends com.beigu.yunbeiuc.block.custom.sign.Cust
 
     @Override
     protected void appendProperties(StateManager.Builder<Block, BlockState> builder) {
-        builder.add(FACING);
+        builder.add(Properties.HORIZONTAL_FACING);
     }
 
     @Override
@@ -57,17 +58,17 @@ public class WallRoadSignBlock extends com.beigu.yunbeiuc.block.custom.sign.Cust
 
     @Override
     public BlockState getPlacementState(ItemPlacementContext ctx) {
-        return this.getDefaultState().with(FACING, ctx.getHorizontalPlayerFacing().getOpposite());
+        return this.getDefaultState().with(Properties.HORIZONTAL_FACING, ctx.getHorizontalPlayerFacing().getOpposite());
     }
 
     @Override
     public VoxelShape getCollisionShape(BlockState state, BlockView world, BlockPos pos, ShapeContext context) {
-        return getShapeForFacing(state.get(FACING));
+        return getShapeForFacing(state.get(Properties.HORIZONTAL_FACING));
     }
 
     @Override
     public VoxelShape getOutlineShape(BlockState state, BlockView world, BlockPos pos, ShapeContext context) {
-        return getShapeForFacing(state.get(FACING));
+        return getShapeForFacing(state.get(Properties.HORIZONTAL_FACING));
     }
 
     private VoxelShape getShapeForFacing(Direction facing) {
@@ -81,7 +82,7 @@ public class WallRoadSignBlock extends com.beigu.yunbeiuc.block.custom.sign.Cust
 
     @Override
     public BlockState rotate(BlockState state, BlockRotation rotation) {
-        return state.with(FACING, rotation.rotate(state.get(FACING)));
+        return state.with(Properties.HORIZONTAL_FACING, rotation.rotate(state.get(Properties.HORIZONTAL_FACING)));
     }
 
     @Nullable
